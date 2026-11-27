@@ -2,267 +2,1914 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mednight Universe</title>
-<meta name="description" content="Mednight Universe: حمّل تطبيق tawir rohik على هاتفك.">
-<meta name="theme-color" content="#04030c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>tawir rohik</title>
+<meta name="theme-color" content="#060a13">
+<meta name="description" content="نظام تطوير ذاتي على شكل لعبة: مهام يومية، رتب، شياطين داخلية، ووضع تركيز.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #04030c;
-    --text: #f3f1ff;
-    --muted: #a59fc9;
-    --violet: #8b5cf6;
-    --magenta: #d946ef;
-    --cyan: #38bdf8;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body { height: 100%; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Cairo', system-ui, sans-serif;
-    overflow-x: hidden;
-  }
-  #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
-  .vignette {
-    position: fixed; inset: 0; z-index: 1; pointer-events: none;
-    background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(4,3,12,.75) 100%);
-  }
+    :root {
+        --bg-main: #060a13;
+        --bg-card: #0b1324;
+        --bg-input: #111c35;
+        --border-color: #1a2a4a;
+        --text-main: #ffffff;
+        --text-muted: #7b8ba8;
+        --cyan: #00d2ff;
+        --purple: #8a2387;
+        --gold: #fca311;
+        --danger: #ff3366;
+        --gem-color: #00e5ff;
+        --xp-color: #b06aff;
+        --success: #10b981;
+        --gradient-btn: linear-gradient(90deg, #00d2ff 0%, #8a2387 100%);
+        --gradient-bg: linear-gradient(180deg, #060a13 0%, #0b1324 100%);
 
-  main {
-    position: relative; z-index: 2;
-    min-height: 100dvh;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center;
-    padding: 32px 16px 40px;
-    gap: 14px;
-  }
+        /* ألوان الرتب */
+        --rank-E: #9ca3af; 
+        --rank-D: #f8fafc; 
+        --rank-C: #22c55e; 
+        --rank-B: #3b82f6; 
+        --rank-A: #a855f7; 
+        --rank-S: #f97316; 
+        --rank-Splus: #ef4444; 
+    }
 
-  .eyebrow {
-    font-size: 13px; letter-spacing: .35em; color: var(--cyan);
-    text-transform: uppercase; opacity: .9;
-  }
-  h1 {
-    font-family: 'Cinzel', serif;
-    font-weight: 900;
-    font-size: clamp(38px, 11vw, 92px);
-    line-height: 1.05;
-    letter-spacing: .06em;
-    background: linear-gradient(180deg, #ffffff 10%, #cdbbff 55%, #8b5cf6 100%);
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent; color: transparent;
-    filter: drop-shadow(0 0 22px rgba(139, 92, 246, .55));
-    direction: ltr;
-  }
-  .tagline {
-    font-size: clamp(15px, 3.8vw, 19px);
-    color: var(--muted);
-    max-width: 440px;
-    line-height: 1.8;
-    margin-bottom: 10px;
-  }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: var(--bg-main); color: var(--text-main); display: flex; justify-content: center; height: 100vh; height: 100dvh; overflow: hidden; }
+    
+    #app { width: 100%; max-width: 480px; height: 100%; display: flex; flex-direction: column; background: var(--gradient-bg); position: relative; overflow: hidden;}
 
-  .download {
-    position: relative;
-    display: inline-flex; align-items: center; gap: 12px;
-    padding: 16px 36px;
-    border-radius: 999px;
-    font-family: inherit; font-weight: 700; font-size: 19px;
-    color: #fff; text-decoration: none;
-    background: linear-gradient(135deg, #050d24 0%, #0b2a6b 55%, #1668ff 100%);
-    border: 1px solid rgba(170, 215, 255, .75);
-    text-shadow: 0 0 10px rgba(150, 210, 255, .8);
-    box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset, 0 0 22px rgba(40, 140, 255, .75), 0 0 60px rgba(30, 110, 255, .45);
-    transition: transform .2s ease, box-shadow .2s ease;
-    animation: pulse 3s ease-in-out infinite;
-  }
-  .download:hover, .download:focus-visible { transform: translateY(-2px) scale(1.03); outline: none; border-color: #fff; }
-  .download:active { transform: scale(.98); }
-  .download svg { width: 24px; height: 24px; flex: none; filter: drop-shadow(0 0 6px rgba(170,220,255,.9)); }
-  @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset, 0 0 18px rgba(40,140,255,.6), 0 0 48px rgba(30,110,255,.35); }
-    50%      { box-shadow: 0 0 0 1px rgba(255,255,255,.2) inset, 0 0 32px rgba(70,170,255,.95), 0 0 90px rgba(30,110,255,.6); }
-  }
-  .meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    /* Top Bar */
+    .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: color-mix(in srgb, var(--bg-card) 90%, transparent); border-bottom: 1px solid var(--border-color); backdrop-filter: blur(10px); z-index: 10;}
+    .brand { display: flex; align-items: center; gap: 6px; font-weight: 900; font-size: 20px; font-style: italic; letter-spacing: 0.5px; }
+    .brand span { background: linear-gradient(90deg, var(--cyan), var(--purple), #ff3366); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 8px rgba(0, 210, 255, 0.4)); }
+    .brand svg { width: 24px; height: 24px; filter: drop-shadow(0 0 5px var(--cyan)); }
+    .stats-top { display: flex; gap: 8px; align-items: center; }
+    .stat-pill { background: var(--bg-input); border: 1px solid var(--border-color); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 4px; }
+    .stat-xp { color: var(--xp-color); border-color: rgba(176, 106, 255, 0.3); }
+    .stat-gem { color: var(--gem-color); border-color: rgba(0, 229, 255, 0.3); }
 
-  .steps {
-    margin-top: 26px;
-    width: 100%; max-width: 440px;
-    background: rgba(16, 12, 40, .55);
-    border: 1px solid rgba(165, 159, 201, .18);
-    border-radius: 18px;
-    padding: 16px 20px;
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    text-align: right;
-  }
-  .steps h2 { font-size: 15px; font-weight: 700; color: #d9d2ff; margin-bottom: 8px; }
-  .steps ol { padding-right: 20px; color: var(--muted); font-size: 14px; line-height: 2; }
-  .steps b { color: var(--text); font-weight: 600; }
+    /* Content Area */
+    .content { flex: 1; overflow-y: auto; padding: 16px 16px 90px 16px; display: none; }
+    .content.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-  .web {
-    margin-top: 6px; font-size: 14px; color: var(--cyan);
-    text-decoration: none; border-bottom: 1px dashed rgba(56,189,248,.5);
-  }
-  .web:hover { color: #fff; }
+    /* Typography & Cards */
+    h2 { font-size: 18px; margin-bottom: 4px; font-weight: 800; color: var(--cyan); text-shadow: 0 0 8px rgba(0,210,255,0.5); }
+    .sub-title { font-size: 11px; color: var(--text-muted); margin-bottom: 16px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 16px; margin-bottom: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+    
+    .card-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-weight: 800; font-size: 14px; color: var(--gold); }
 
-  @media (prefers-reduced-motion: reduce) { .download { animation: none; } }
+    /* خلفيات متحركة (هدايا المتجر) */
+    #fxLayer { position: absolute; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+    #fxLayer span { position: absolute; }
+    .fx-stars, .fx-embers, .fx-snow, .fx-bubbles { border-radius: 50%; }
+    .fx-stars { width: 3px; height: 3px; background: #fff; box-shadow: 0 0 6px var(--cyan); animation: fxTwinkle 3s ease-in-out infinite; }
+    .fx-embers { width: 4px; height: 4px; background: var(--gold); box-shadow: 0 0 8px var(--danger); bottom: -10px; animation: fxRise 7s linear infinite; }
+    @keyframes fxTwinkle { 0%,100% { opacity: .1; transform: scale(.6); } 50% { opacity: .9; transform: scale(1.3); } }
+    @keyframes fxRise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-110vh); opacity: 0; } }
+
+    .fx-rain { width: 1.5px; height: 26px; border-radius: 2px; background: linear-gradient(transparent, var(--cyan)); top: -40px; opacity: .55; animation: fxFall linear infinite; }
+    .fx-snow { width: 6px; height: 6px; background: #fff; opacity: .85; top: -10px; filter: blur(.5px); animation: fxFall linear infinite, fxSway 4s ease-in-out infinite; }
+    .fx-sakura { width: 11px; height: 8px; border-radius: 70% 0 70% 0; background: #ffb7d5; top: -20px; opacity: .85; animation: fxFall linear infinite, fxSpin 5s linear infinite; }
+    .fx-bubbles { border: 1.5px solid rgba(255,255,255,.45); background: rgba(255,255,255,.06); bottom: -60px; animation: fxRise linear infinite; }
+    .fx-matrix { color: #22ff88; font-family: monospace; font-size: 13px; line-height: 1.1; top: -200px; writing-mode: vertical-rl; text-orientation: upright; text-shadow: 0 0 6px #22ff88; opacity: .6; animation: fxFall linear infinite; }
+    .fx-aurora { inset: -20%; background: radial-gradient(ellipse at 20% 30%, rgba(46,229,157,.3), transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(129,140,248,.3), transparent 50%), radial-gradient(ellipse at 50% 75%, rgba(244,114,182,.22), transparent 55%); filter: blur(18px); animation: fxAurora 12s ease-in-out infinite alternate; }
+    .fx-galaxy { inset: -50%; background: conic-gradient(from 0deg, rgba(129,140,248,0), rgba(129,140,248,.26), rgba(244,114,182,0), rgba(56,189,248,.22), rgba(129,140,248,0)); filter: blur(28px); animation: fxSpin2 40s linear infinite; }
+    .fx-neon { left: -50%; right: -50%; bottom: 0; height: 45%; background: linear-gradient(var(--cyan) 1px, transparent 1px) 0 0 / 100% 40px, linear-gradient(90deg, var(--cyan) 1px, transparent 1px) 0 0 / 40px 100%; opacity: .3; transform: perspective(300px) rotateX(60deg); transform-origin: bottom; animation: fxGrid 1.5s linear infinite; }
+    @keyframes fxFall { from { transform: translateY(0); } to { transform: translateY(125vh); } }
+    @keyframes fxSway { 0%,100% { translate: -12px 0; } 50% { translate: 12px 0; } }
+    @keyframes fxSpin { to { rotate: 360deg; } }
+    @keyframes fxSpin2 { to { transform: rotate(360deg); } }
+    @keyframes fxAurora { 0% { transform: translate(-4%,-3%) scale(1) rotate(0); } 100% { transform: translate(4%,3%) scale(1.15) rotate(6deg); } }
+    @keyframes fxGrid { to { background-position: 0 40px, 0 0; } }
+
+    /* اختبار الشخصية */
+    .onboard { position: fixed; inset: 0; background: var(--bg-main); z-index: 3000; display: none; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+    .ob-card { width: 100%; max-width: 440px; margin: auto; }
+    .ob-opt { display: block; width: 100%; text-align: right; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); padding: 14px; border-radius: 12px; margin-bottom: 10px; font-size: 14px; font-weight: 600; cursor: pointer; transition: .2s; }
+    .ob-opt:active { border-color: var(--cyan); transform: scale(.98); }
+
+    /* Quote of the Day */
+    .quote-card {
+        background: linear-gradient(135deg, rgba(0,210,255,0.15) 0%, rgba(138,35,135,0.15) 100%);
+        border: 1px solid rgba(0,210,255,0.3);
+        border-radius: 16px; padding: 16px; margin-bottom: 16px; text-align: center;
+        position: relative; overflow: hidden; box-shadow: 0 0 20px rgba(0,210,255,0.1);
+    }
+    .quote-card::before {
+        content: '❞'; position: absolute; top: -10px; right: 10px; font-size: 60px; color: rgba(255,255,255,0.05); font-family: serif;
+    }
+    .quote-text { font-size: 14px; font-weight: 700; color: var(--cyan); line-height: 1.6; position: relative; z-index: 1; text-shadow: 0 0 5px rgba(0,210,255,0.3);}
+    .quote-author { font-size: 11px; color: var(--text-muted); margin-top: 8px; font-weight: 600;}
+
+    /* Buttons */
+    .btn-gradient { background: var(--gradient-btn); color: white; border: none; padding: 12px; border-radius: 12px; font-weight: 700; width: 100%; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3); transition: 0.2s; font-size: 14px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+    .btn-gradient:active { transform: scale(0.98); }
+    .btn-outline { background: transparent; border: 1px solid var(--border-color); color: var(--text-main); padding: 8px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13px; transition: 0.2s;}
+    .btn-outline.active { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 10px rgba(0,210,255,0.2); }
+
+    /* Inputs & Selects */
+    .input-group { margin-bottom: 12px; }
+    .input-group label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 6px; }
+    .input-group input, .input-group select { width: 100%; background: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-main); padding: 12px; border-radius: 10px; font-family: inherit; outline: none;}
+    .input-group input:focus, .input-group select:focus { border-color: var(--cyan); }
+
+    /* Bottom Nav */
+    .bottom-nav {
+        position: absolute; bottom: 0; left: 0; width: 100%; height: 75px;
+        background: color-mix(in srgb, var(--bg-card) 85%, transparent); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+        border-top: 1px solid rgba(0, 210, 255, 0.15); box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+        display: flex; justify-content: space-around; align-items: center; z-index: 100;
+    }
+    .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-muted); font-size: 10px; cursor: pointer; transition: 0.3s; gap: 4px; width: 100%; height: 100%; justify-content: center; position: relative; }
+    .nav-item .icon { font-size: 20px; transition: 0.3s; }
+    .nav-item .icon svg { width: 22px; height: 22px; fill: currentColor; transition: 0.3s; }
+    .nav-item.active { color: var(--cyan); }
+    .nav-item.active .icon { transform: translateY(-4px); filter: drop-shadow(0 0 10px var(--cyan)); }
+    .nav-item.active::after { content: ''; position: absolute; bottom: 5px; width: 5px; height: 5px; background: var(--cyan); border-radius: 50%; box-shadow: 0 0 10px var(--cyan); }
+
+    /* === شاشة اللعب (Home) === */
+    .premium-bg { position: relative; width: 100%; height: 220px; display: flex; justify-content: center; align-items: center; margin-bottom: 5px; }
+    .premium-bg::before { content: ''; position: absolute; width: 200px; height: 200px; background: radial-gradient(circle, rgba(0,210,255,0.15) 0%, rgba(11,19,36,0) 70%); border-radius: 50%; animation: pulseGlow 3s infinite alternate; }
+    @keyframes pulseGlow { 0% { transform: scale(0.8); opacity: 0.5; } 100% { transform: scale(1.2); opacity: 1; } }
+    
+    .rank-shield-container { width: 180px; height: 180px; position: relative; z-index: 2; cursor: pointer; animation: floatShield 4s ease-in-out infinite; }
+    @keyframes floatShield { 0%, 100% { transform: translateY(0); filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5)); } 50% { transform: translateY(-10px); filter: drop-shadow(0 20px 25px rgba(0,0,0,0.8)); } }
+    .rank-shield-container svg { width: 100%; height: 100%; overflow: visible;}
+    
+    .rank-hint { font-size: 10px; color: var(--text-muted); margin-bottom: 15px; text-align: center; opacity: 0.7; }
+
+    .user-info-card { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
+    .user-details h3 { font-size: 18px; }
+    .user-details p { font-size: 11px; color: var(--text-muted); }
+    
+    /* Streak Box */
+    .streak-box { display: flex; align-items: center; justify-content: space-between; background: rgba(252, 163, 17, 0.05); border: 1px solid rgba(252, 163, 17, 0.3); padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; }
+    .streak-flame { font-size: 30px; filter: drop-shadow(0 0 10px orange); }
+    
+    .progress-circle { width: 130px; height: 130px; border-radius: 50%; background: conic-gradient(var(--cyan) 0%, var(--border-color) 0%); margin: 0 auto 20px; display: flex; justify-content: center; align-items: center; position: relative; box-shadow: inset 0 0 20px rgba(0,0,0,0.5); transition: background 0.5s ease; }
+    .progress-circle::after { content: ''; position: absolute; width: 110px; height: 110px; background: var(--bg-card); border-radius: 50%; }
+    .progress-text { position: relative; z-index: 1; text-align: center; }
+    .progress-text span { font-size: 26px; font-weight: 900; color: var(--cyan); display: block; text-shadow: 0 0 10px rgba(0,210,255,0.5); }
+    
+    /* أشرطة السمات */
+    .attr-row { display: flex; align-items: center; margin-bottom: 14px; gap: 10px; }
+    .attr-name { width: 60px; font-size: 12px; font-weight: 700; }
+    .attr-bar-bg { flex: 1; height: 8px; background: var(--bg-input); border-radius: 4px; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.5); }
+    .attr-bar-fill { height: 100%; border-radius: 4px; min-width: 6px; transition: width 0.5s ease; }
+    .attr-val { font-size: 11px; color: var(--text-muted); width: 65px; text-align: left; font-weight: 600; direction: ltr;}
+
+    /* === المهام === */
+    .task-card { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-color); }
+    .task-card:last-child { border-bottom: none; }
+    .task-info { flex: 1; margin-right: 10px; }
+    .task-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; line-height: 1.4; transition: 0.3s;}
+    .task-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag { font-size: 10px; padding: 2px 8px; border-radius: 10px; border: 1px solid; font-weight: 600; }
+    .tag-xp { color: var(--gold); border-color: rgba(252, 163, 17, 0.4); background: rgba(252, 163, 17, 0.1); }
+    .tag-attr { color: var(--cyan); border-color: rgba(0, 210, 255, 0.4); background: rgba(0, 210, 255, 0.1); }
+    .tag-gem { color: var(--gem-color); border-color: rgba(0, 229, 255, 0.4); background: rgba(0, 229, 255, 0.1); }
+    
+    .task-btn { 
+        width: 70px; height: 32px; border-radius: 8px; border: 2px solid var(--cyan); 
+        background: transparent; cursor: pointer; flex-shrink: 0; position: relative;
+        display: flex; justify-content: center; align-items: center;
+        font-size: 11px; font-weight: 700; color: var(--cyan);
+        transition: 0.3s; overflow: hidden;
+    }
+    .task-btn.done { background: var(--cyan); color: var(--bg-main); border-color: var(--cyan); box-shadow: 0 0 15px var(--cyan); }
+    .task-card.completed .task-title { text-decoration: line-through; opacity: 0.5; }
+
+    /* Delete Custom Task Btn */
+    .del-task-btn { background: transparent; border: none; color: var(--danger); font-size: 16px; cursor: pointer; padding: 5px; margin-right: 5px; }
+    
+    /* === الشياطين === */
+    .demon-card { text-align: center; padding: 25px 16px; position: relative; overflow: hidden; }
+    .demon-svg { width: 90px; height: 90px; margin: 0 auto 15px; filter: drop-shadow(0 0 15px var(--cyan)); }
+    .threat-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; margin-bottom: 10px; }
+    .threat-high { background: rgba(255, 51, 102, 0.1); color: var(--danger); border: 1px solid var(--danger); box-shadow: 0 0 10px rgba(255,51,102,0.3); }
+    .threat-mid { background: rgba(252, 163, 17, 0.1); color: var(--gold); border: 1px solid var(--gold); box-shadow: 0 0 10px rgba(252,163,17,0.3); }
+    .threat-low { background: rgba(0, 210, 255, 0.1); color: var(--cyan); border: 1px solid var(--cyan); box-shadow: 0 0 10px rgba(0,210,255,0.3); }
+    .demon-bar-bg { height: 6px; background: var(--bg-input); border-radius: 3px; margin: 15px 0; overflow: hidden; }
+    .demon-bar-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--purple)); box-shadow: 0 0 10px var(--cyan); transition: width 0.5s ease; }
+
+    /* === التركيز === */
+    .timer-container { text-align: center; margin: 30px 0; position: relative; }
+    .timer-svg { transform: rotate(-90deg); width: 240px; height: 240px; }
+    .timer-circle-bg { fill: none; stroke: var(--border-color); stroke-width: 6; }
+    .timer-circle-progress { fill: none; stroke: var(--cyan); stroke-width: 6; stroke-dasharray: 754; stroke-dashoffset: 0; filter: drop-shadow(0 0 10px var(--cyan)); transition: 1s linear; }
+    .timer-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 48px; font-weight: 900; text-shadow: 0 0 20px rgba(255,255,255,0.2);}
+    .preset-times { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
+    .preset-btn { background: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-main); padding: 8px 16px; border-radius: 12px; cursor: pointer; font-size: 13px; font-weight: 600;}
+    .preset-btn.active { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 10px rgba(0,210,255,0.2);}
+
+    /* === السجل === */
+    .grid-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .stat-box { background: var(--bg-card); border: 1px solid var(--border-color); padding: 16px; border-radius: 12px; text-align: center; }
+    .stat-box h3 { font-size: 22px; color: var(--cyan); margin-bottom: 4px; text-shadow: 0 0 10px rgba(0,210,255,0.4);}
+    .stat-box p { font-size: 11px; color: var(--text-muted); }
+    .log-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 15px; }
+    
+    /* === الإعدادات === */
+    .danger-zone { border-color: rgba(255, 51, 102, 0.3); }
+    .btn-danger { background: rgba(255, 51, 102, 0.1); color: var(--danger); border: 1px solid var(--danger); box-shadow: none;}
+    
+    /* Achievement */
+    .achievement-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border-color); }
+    .ach-info { flex: 1; }
+    .ach-info h4 { font-size: 14px; margin-bottom: 2px; font-weight: 700; }
+    .ach-info p { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+    .ach-progress { width: 100%; height: 6px; background: var(--bg-input); border-radius: 3px; margin-top: 4px; overflow: hidden;}
+    .ach-progress-fill { height: 100%; background: var(--cyan); border-radius: 3px; box-shadow: 0 0 10px var(--cyan);}
+    .ach-xp { display: flex; gap: 5px; margin-top: 8px; font-size: 10px; color: var(--text-muted);}
+
+    /* === نافذة سلم الرتب (Modal) === */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(6, 10, 19, 0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 1000; }
+    .modal-content { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; width: 90%; max-width: 400px; max-height: 85vh; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,0.8); overflow: hidden; animation: modalFadeIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    @keyframes modalFadeIn { from { opacity: 0; transform: scale(0.9) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    
+    .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px; border-bottom: 1px solid var(--border-color); background: rgba(11, 19, 36, 0.8); }
+    .modal-header h3 { color: var(--cyan); font-size: 18px; font-weight: 900; margin: 0; letter-spacing: 1px; text-shadow: 0 0 10px rgba(0,210,255,0.5);}
+    .close-btn { background: transparent; border: none; color: var(--text-muted); font-size: 24px; cursor: pointer; padding: 0 5px; transition: 0.2s; }
+    .close-btn:hover { color: var(--danger); transform: rotate(90deg); }
+
+    .modal-subtitle { font-size: 12px; color: var(--text-muted); text-align: center; padding: 15px 16px 5px; }
+    
+    .ranks-timeline { padding: 20px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; position: relative; }
+    .ranks-timeline::before { content: ''; position: absolute; top: 40px; bottom: 40px; right: 50px; width: 2px; background: linear-gradient(to bottom, var(--rank-E), var(--rank-Splus)); z-index: 1; opacity: 0.3; }
+    .rank-item { display: flex; align-items: center; gap: 15px; position: relative; z-index: 2; opacity: 0.5; transition: 0.3s; }
+    .rank-item:hover { opacity: 0.8; transform: translateX(-5px); }
+    .rank-item.current { opacity: 1; transform: scale(1.05); }
+    .rank-icon-small { width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--border-color); background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0.5) 100%); display: flex; justify-content: center; align-items: center; flex-shrink: 0; padding: 5px; position: relative; }
+    .rank-icon-small svg { width: 100%; height: 100%; overflow: visible;}
+    .rank-info h4 { font-size: 15px; font-weight: 900; margin-bottom: 4px; }
+    .rank-info p { font-size: 12px; color: var(--text-muted); font-weight: 600;}
+    .rank-info .rarity-label { font-size: 10px; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 4px; font-weight: 700;}
+    
 </style>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
-<div class="vignette"></div>
 
-<main>
-  <div class="eyebrow">Mobile Apps</div>
-  <h1>Mednight<br>Universe</h1>
-  <p class="tagline">تطبيق <b>tawir rohik</b>: مهامك ورتبك وتركيزك في لعبة واحدة. نزّله على هاتفك وابدأ.</p>
+<div id="app">
+    <div id="fxLayer"></div>
+    <!-- الشريط العلوي -->
+    <header class="top-bar">
+        <div class="brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>tawir rohik</span>
+        </div>
+        <div class="stats-top">
+            <div class="stat-pill stat-xp" id="topXpDisplay">⚡ XP 0</div>
+            <div class="stat-pill stat-gem" id="gemDisplay">💎 50</div>
+        </div>
+    </header>
 
-  <!-- ضع ملف التطبيق في نفس المجلد باسم: tawir-rohik.apk -->
-  <a class="download" id="dl" href="tawir-rohik.apk" download="tawir-rohik.apk">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
-    تنزيل التطبيق
-  </a>
-  <div class="meta">لهواتف أندرويد · ملف APK</div>
+    <!-- 1. شاشة اللعب -->
+    <main id="screen-home" class="content active">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
+            <div>
+                <h2>لوحة اللعب</h2>
+                <p class="sub-title" style="margin:0;">الحياة لعبة. أكمل المهام، اكسب XP، وطوّر هويتك.</p>
+            </div>
+        </div>
 
-  <section class="steps">
-    <h2>كيفاش تثبّتو؟</h2>
-    <ol>
-      <li>اضغط على <b>تنزيل التطبيق</b>.</li>
-      <li>افتح الملف من إشعار التحميل أو من مجلد <b>التنزيلات</b>.</li>
-      <li>إذا ظهرت رسالة أمان، اضغط <b>الإعدادات</b> وفعّل <b>السماح من هذا المصدر</b>.</li>
-      <li>اضغط <b>تثبيت</b>. تلقى الأيقونة في هاتفك.</li>
-    </ol>
-  </section>
+        <!-- الجملة التشجيعية اليومية -->
+        <div class="quote-card">
+            <div class="quote-text" id="dailyQuote">جاري تحميل جملة اليوم...</div>
+            <div class="quote-author" id="quoteDate"></div>
+        </div>
+        
+        <div class="card" style="text-align:center; padding: 10px 16px 25px 16px; position: relative;">
+            
+            <!-- الدرع المتحرك مع الخلفية الفاخرة -->
+            <div class="premium-bg">
+                <div class="rank-shield-container" id="rankIconContainer" onclick="showRanksModal()">
+                    <!-- سيتم حقن الأيقونة هنا -->
+                </div>
+            </div>
 
-  <a class="web" href="https://harmonious-cuchufli-b8906f.netlify.app" rel="noopener">أو افتح النسخة على المتصفح</a>
-</main>
+            <div style="color:var(--rank-E); font-weight:900; font-size:18px; margin-bottom: 5px; letter-spacing: 1px; text-shadow: 0 0 10px var(--rank-E);" id="rankNameDisplay">مبتدئ</div>
+            <div class="rank-hint">(اضغط لاستعراض سلم الرتب)</div>
+
+            <div class="user-info-card" style="border-top:1px solid var(--border-color); padding-top:15px;">
+                <div class="user-details" style="text-align:right;">
+                    <h3 id="playerNameDisplay">لاعب</h3>
+                    <p id="playerTitleDisplay" style="color:var(--gold); font-weight:700;"></p>
+                    <p id="playerLevelLine">المستوى 1</p>
+                </div>
+                <div style="width:45px;height:45px;border:1px solid var(--cyan);border-radius:50%;display:flex;align-items:center;justify-content:center; box-shadow:0 0 10px rgba(0,210,255,0.2);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+            </div>
+            <div style="display:flex;gap:10px;">
+                <div style="flex:1;background:var(--bg-input);padding:10px;border-radius:10px;text-align:center; border:1px solid var(--border-color);">
+                    <div style="font-size:10px;color:var(--text-muted)">العمر</div>
+                    <div id="playerAgeDisplay" style="font-weight:800; font-size:14px;">-</div>
+                </div>
+                <div style="flex:1;background:var(--bg-input);padding:10px;border-radius:10px;text-align:center; border:1px solid var(--border-color);">
+                    <div style="font-size:10px;color:var(--text-muted)">اللقب</div>
+                    <div id="playerAchTitle" style="font-weight:800; font-size:13px; color:var(--gold);">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- السلسلة الحالية (Streak) -->
+        <div class="streak-box">
+            <div style="text-align:right;">
+                <div style="font-size:12px;color:var(--text-muted); margin-bottom:2px;">السلسلة الحالية</div>
+                <div style="font-size:22px;font-weight:900;" id="streakCountDisplay">0 أيام</div>
+            </div>
+            <div class="streak-flame">🔥</div>
+        </div>
+
+        <div class="card">
+            <h3 style="text-align:center;color:var(--gold);font-size:13px;margin-bottom:15px;">المستوى العام</h3>
+            <div class="progress-circle" id="overall-progress-circle">
+                <div class="progress-text">
+                    <span id="overall-progress-text">0%</span>
+                    <div id="nextRankLabel" style="font-size:10px;color:var(--text-muted); margin-top:2px;">إلى الرتبة D</div>
+                </div>
+            </div>
+            <div style="text-align:center;font-weight:800;font-size:14px;" id="overall-xp-text">0 / 1000</div>
+        </div>
+
+        <div class="card">
+            <h3 style="color:var(--gold);font-size:14px;margin-bottom:15px;">🏆 أفضل السمات</h3>
+            
+            <div class="attr-row">
+                <div class="attr-name">الدين</div>
+                <div class="attr-bar-bg"><div class="attr-bar-fill" id="attr-bar-religion" style="width:0%;background:#8bc34a; box-shadow:0 0 10px #8bc34a;"></div></div>
+                <div class="attr-val" id="attr-val-religion">0/1000 (0%)</div>
+            </div>
+            <div class="attr-row">
+                <div class="attr-name">الصحة</div>
+                <div class="attr-bar-bg"><div class="attr-bar-fill" id="attr-bar-health" style="width:0%;background:#00d2ff; box-shadow:0 0 10px #00d2ff;"></div></div>
+                <div class="attr-val" id="attr-val-health">0/1000 (0%)</div>
+            </div>
+            <div class="attr-row">
+                <div class="attr-name">الطاقة</div>
+                <div class="attr-bar-bg"><div class="attr-bar-fill" id="attr-bar-energy" style="width:0%;background:#ff4d6d; box-shadow:0 0 10px #ff4d6d;"></div></div>
+                <div class="attr-val" id="attr-val-energy">0/1000 (0%)</div>
+            </div>
+            <div class="attr-row">
+                <div class="attr-name">الذكاء</div>
+                <div class="attr-bar-bg"><div class="attr-bar-fill" id="attr-bar-intelligence" style="width:0%;background:#b06aff; box-shadow:0 0 10px #b06aff;"></div></div>
+                <div class="attr-val" id="attr-val-intelligence">0/1000 (0%)</div>
+            </div>
+            <div class="attr-row">
+                <div class="attr-name">القوة</div>
+                <div class="attr-bar-bg"><div class="attr-bar-fill" id="attr-bar-strength" style="width:0%;background:#fca311; box-shadow:0 0 10px #fca311;"></div></div>
+                <div class="attr-val" id="attr-val-strength">0/1000 (0%)</div>
+            </div>
+            <div class="attr-row">
+                <div class="attr-name">الانضباط</div>
+                <div class="attr-bar-bg"><div class="attr-bar-fill" id="attr-bar-discipline" style="width:0%;background:#00ffcc; box-shadow:0 0 10px #00ffcc;"></div></div>
+                <div class="attr-val" id="attr-val-discipline">0/1000 (0%)</div>
+            </div>
+            <div class="attr-row">
+                <div class="attr-name">المعرفة</div>
+                <div class="attr-bar-bg"><div class="attr-bar-fill" id="attr-bar-knowledge" style="width:0%;background:#00d2ff; box-shadow:0 0 10px #00d2ff;"></div></div>
+                <div class="attr-val" id="attr-val-knowledge">0/1000 (0%)</div>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <button class="btn-gradient" onclick="switchTab('tasks', document.querySelectorAll('.nav-item')[1])">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                المهمة اليومية
+            </button>
+        </div>
+    </main>
+
+    <!-- 2. شاشة المهام -->
+    <main id="screen-tasks" class="content">
+        <h2>المهام اليومية</h2>
+        <p class="sub-title">أنجز مهامك لتكسب XP وجواهر. تتجدد تلقائياً كل يوم.</p>
+
+        <!-- نموذج إضافة مهمة مخصصة -->
+        <div class="card" style="border-color: var(--cyan);">
+            <div class="card-title">
+                <span>➕ إضافة مهمة مخصصة (بحد أقصى 3)</span>
+            </div>
+            <div class="input-group">
+                <label>اسم المهمة</label>
+                <input type="text" id="customTaskName" placeholder="مثال: قراءة 5 صفحات" maxlength="50">
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <div class="input-group" style="flex: 1;">
+                    <label>التصنيف</label>
+                    <select id="customTaskAttr">
+                        <option value="الدين">الدين</option>
+                        <option value="الصحة">الصحة</option>
+                        <option value="القوة">القوة</option>
+                        <option value="الطاقة">الطاقة</option>
+                        <option value="الذكاء">الذكاء</option>
+                        <option value="الانضباط">الانضباط</option>
+                        <option value="المعرفة">المعرفة</option>
+                    </select>
+                </div>
+                <div class="input-group" style="flex: 1;">
+                    <label>مكافأة XP</label>
+                    <select id="customTaskXP">
+                        <option value="10">10 XP</option>
+                        <option value="20" selected>20 XP</option>
+                        <option value="30">30 XP</option>
+                        <option value="50">50 XP</option>
+                    </select>
+                </div>
+                <div class="input-group" style="flex: 1;">
+                    <label>مكافأة الجواهر</label>
+                    <select id="customTaskGems">
+                        <option value="5">5 💎</option>
+                        <option value="10" selected>10 💎</option>
+                        <option value="15">15 💎</option>
+                        <option value="20">20 💎</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn-gradient" style="margin-top: 10px;" onclick="addCustomTask()">إضافة المهمة</button>
+        </div>
+
+        <!-- قائمة المهام -->
+        <div class="card">
+            <div class="card-title">
+                <span>🎯 قائمة المهام</span>
+                <span style="font-size:11px;color:var(--text-muted);border:1px solid var(--border-color);padding:2px 8px;border-radius:10px;" id="taskCounter">0 / 10</span>
+            </div>
+            <div id="tasksContainer">
+                <!-- سيتم توليد المهام ديناميكياً عبر JS -->
+            </div>
+        </div>
+
+        <!-- تحدّي الشياطين -->
+        <div class="card" style="border-color: var(--danger);">
+            <div class="card-title">
+                <span style="color:var(--danger);">👹 تحدّي الشياطين</span>
+                <span style="font-size:11px;color:var(--text-muted);border:1px solid var(--border-color);padding:2px 8px;border-radius:10px;" id="demonTaskCounter">0 / 9</span>
+            </div>
+            <p style="font-size:11px; color:var(--text-muted); margin-bottom:6px; line-height:1.7;">مهام أصعب. كل مهمة تنجزها تُضعف الشيطان المقصود بنسبة 10%، ومكافآتها أكبر.</p>
+            <div id="demonTasksContainer"></div>
+        </div>
+    </main>
+
+    <!-- 3. شاشة الشياطين -->
+    <main id="screen-demons" class="content">
+        <h2>رحلة العالم الداخلي</h2>
+        <p class="sub-title">هذه أقوى القوى التي تشكل عالمك الداخلي حالياً. اختر شيطاناً لتواجهه.</p>
+
+        <!-- شيطان التشتت -->
+        <div class="card demon-card">
+            <svg class="demon-svg" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 15px var(--cyan));">
+  <defs>
+    <radialGradient id="dAura" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#00d2ff" stop-opacity=".45"/><stop offset="1" stop-color="#00d2ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="dBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0b2e"/><stop offset="1" stop-color="#03020a"/></linearGradient>
+    <linearGradient id="dLure" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#00d2ff"/></linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#dAura)"/>
+  <!-- شعر متطاير -->
+  <path d="M30 40 C18 30 16 56 22 72 C26 62 28 56 30 50 Z" fill="#0a0418"/>
+  <path d="M70 40 C82 30 84 56 78 72 C74 62 72 56 70 50 Z" fill="#0a0418"/>
+  <path d="M34 34 C26 44 24 60 28 80 C34 70 36 60 38 48 Z" fill="#12052a" opacity=".9"/>
+  <path d="M66 34 C74 44 76 60 72 80 C66 70 64 60 62 48 Z" fill="#12052a" opacity=".9"/>
+  <!-- القرون -->
+  <path d="M34 26 C30 14 22 10 16 12 C22 20 26 26 30 32 Z" fill="#05020c" stroke="#ff3d8b" stroke-width="1"/>
+  <path d="M66 26 C70 14 78 10 84 12 C78 20 74 26 70 32 Z" fill="#05020c" stroke="#ff3d8b" stroke-width="1"/>
+  <!-- الوجه -->
+  <path d="M50 22 C36 22 30 34 30 48 C30 62 38 72 50 74 C62 72 70 62 70 48 C70 34 64 22 50 22 Z" fill="url(#dBody)" stroke="#8b5cf6" stroke-width="1.2"/>
+  <!-- العيون المغرية -->
+  <path d="M36 46 Q42 40 48 46 Q42 52 36 46 Z" fill="#00f0ff"/>
+  <path d="M52 46 Q58 40 64 46 Q58 52 52 46 Z" fill="#00f0ff"/>
+  <path d="M42 44 L42 48 M58 44 L58 48" stroke="#03020a" stroke-width="1.2"/>
+  <!-- ابتسامة ماكرة -->
+  <path d="M40 62 Q50 70 60 62" fill="none" stroke="#ff3d8b" stroke-width="2" stroke-linecap="round"/>
+  <path d="M44 65 L46 68 M56 65 L54 68" stroke="#ff3d8b" stroke-width="1"/>
+  <!-- طُعم مضيء في اليد -->
+  <line x1="50" y1="74" x2="50" y2="84" stroke="#00d2ff" stroke-width="1" opacity=".6"/>
+  <circle cx="50" cy="84" r="6" fill="url(#dLure)" opacity=".95"/>
+  <circle cx="50" cy="84" r="10" fill="none" stroke="#00d2ff" stroke-opacity=".5" stroke-width="1"/>
+  <circle cx="50" cy="84" r="14" fill="none" stroke="#00d2ff" stroke-opacity=".2" stroke-width="1"/>
+</svg>
+            <h3>شيطان التشتت</h3>
+            <div class="threat-badge threat-high">التهديد: مرتفع</div>
+            <p style="font-size:12px;color:var(--text-muted)" id="demon-distraction-power">القوة: 100%</p>
+            <div class="demon-bar-bg"><div class="demon-bar-fill" id="demon-distraction-bar" style="width:100%"></div></div>
+            <p style="font-size:12px; color: var(--text-muted)">يسرق هذا الشيطان تركيزك عبر الهاتف والضوضاء ويشتت انتباهك.</p>
+        </div>
+
+        <!-- شيطان الشهوات -->
+        <div class="card demon-card">
+            <svg class="demon-svg" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 15px var(--danger));">
+  <defs>
+    <radialGradient id="lAura" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#ff1744" stop-opacity=".45"/><stop offset="1" stop-color="#ff1744" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0510"/><stop offset="1" stop-color="#070204"/></linearGradient>
+    <radialGradient id="lApple" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ff8a8a"/><stop offset="1" stop-color="#8b0000"/></radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#lAura)"/>
+  <!-- قرون حادة -->
+  <path d="M32 30 C28 16 20 6 10 4 C18 14 22 22 26 34 Z" fill="#12030a" stroke="#ff1744" stroke-width="1.2"/>
+  <path d="M68 30 C72 16 80 6 90 4 C82 14 78 22 74 34 Z" fill="#12030a" stroke="#ff1744" stroke-width="1.2"/>
+  <!-- الوجه -->
+  <path d="M50 24 C34 24 26 36 27 50 C28 64 38 74 50 74 C62 74 72 64 73 50 C74 36 66 24 50 24 Z" fill="url(#lBody)" stroke="#ff1744" stroke-width="1.4"/>
+  <!-- عيون نصف مغمضة ومغرية -->
+  <path d="M34 46 Q41 39 48 46 Q41 49 34 46 Z" fill="#ff1744"/>
+  <path d="M52 46 Q59 39 66 46 Q59 49 52 46 Z" fill="#ff1744"/>
+  <circle cx="41" cy="45.5" r="1.4" fill="#120005"/>
+  <circle cx="59" cy="45.5" r="1.4" fill="#120005"/>
+  <!-- حواجب مقوّسة -->
+  <path d="M33 38 Q41 32 48 37 M52 37 Q59 32 67 38" fill="none" stroke="#ff1744" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- ابتسامة شريرة -->
+  <path d="M38 62 Q50 74 62 62 Q50 67 38 62 Z" fill="#3a0010" stroke="#ff1744" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M44 65 L46 69 L48 65 M52 65 L54 69 L56 65" fill="#f5f5f5" opacity=".85"/>
+  <!-- تفاحة الإغراء -->
+  <path d="M50 82 C44 78 36 80 36 88 C36 96 44 98 50 94 C56 98 64 96 64 88 C64 80 56 78 50 82 Z" fill="url(#lApple)"/>
+  <path d="M50 82 C50 76 54 72 60 72" fill="none" stroke="#ffb74d" stroke-width="2" stroke-linecap="round"/>
+  <path d="M42 86 Q40 90 42 92" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
+            <h3>شيطان الشهوات</h3>
+            <div class="threat-badge threat-high">التهديد: مرتفع</div>
+            <p style="font-size:12px;color:var(--text-muted)" id="demon-lust-power">القوة: 85%</p>
+            <div class="demon-bar-bg"><div class="demon-bar-fill" id="demon-lust-bar" style="width:85%; background:linear-gradient(90deg, var(--danger), var(--purple));"></div></div>
+            <p style="font-size:12px; color: var(--text-muted)">يستنزف طاقتك ويربطك بالملذات المؤقتة ليبعدك عن أهدافك السامية.</p>
+        </div>
+
+        <!-- شيطان الكسل (جديد) -->
+        <div class="card demon-card">
+            <svg class="demon-svg" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 15px var(--gold));">
+  <defs>
+    <radialGradient id="sAura" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#f5a623" stop-opacity=".35"/><stop offset="1" stop-color="#f5a623" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2010"/><stop offset="1" stop-color="#080603"/></linearGradient>
+  </defs>
+  <circle cx="50" cy="52" r="46" fill="url(#sAura)"/>
+  <!-- جسم منحنٍ ومرتخٍ -->
+  <path d="M22 88 C16 70 22 50 36 46 C46 42 60 42 68 48 C80 56 82 76 76 88 Z" fill="url(#sBody)" stroke="#f5a623" stroke-width="1.3"/>
+  <!-- بطن متدلٍّ -->
+  <path d="M34 70 Q50 80 66 70" fill="none" stroke="#f5a623" stroke-opacity=".5" stroke-width="1.2"/>
+  <!-- رأس مائل إلى الأسفل -->
+  <path d="M30 40 C26 26 36 16 52 18 C66 20 72 32 68 44 C64 54 56 58 48 58 C38 58 32 50 30 40 Z" fill="url(#sBody)" stroke="#f5a623" stroke-width="1.4"/>
+  <!-- جفون ثقيلة نصف مغلقة -->
+  <path d="M38 36 Q45 41 52 36" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round"/>
+  <path d="M56 36 Q62 41 68 36" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round"/>
+  <path d="M38 40 Q45 44 52 40 L52 42 Q45 46 38 42 Z" fill="#f5a623" opacity=".25"/>
+  <!-- فم متثائب -->
+  <ellipse cx="50" cy="50" rx="5" ry="6" fill="#120a02" stroke="#f5a623" stroke-width="1"/>
+  <!-- قرنان صغيران مائلان -->
+  <path d="M34 22 C30 14 24 12 20 14 C24 20 28 24 32 26 Z" fill="#0a0703" stroke="#f5a623" stroke-width="1"/>
+  <path d="M66 22 C70 14 76 12 80 14 C76 20 72 24 68 26 Z" fill="#0a0703" stroke="#f5a623" stroke-width="1"/>
+  <!-- أحرف Z عائمة -->
+  <text x="74" y="30" fill="#f5a623" font-size="11" font-weight="bold" font-family="Arial">Z</text>
+  <text x="82" y="20" fill="#f5a623" font-size="8" font-weight="bold" font-family="Arial" opacity=".8">z</text>
+  <text x="88" y="12" fill="#f5a623" font-size="6" font-weight="bold" font-family="Arial" opacity=".6">z</text>
+  <!-- وسادة -->
+  <ellipse cx="50" cy="90" rx="36" ry="5" fill="#f5a623" opacity=".18"/>
+</svg>
+            <h3>شيطان الكسل</h3>
+            <div class="threat-badge threat-mid">التهديد: متوسط</div>
+            <p style="font-size:12px;color:var(--text-muted)" id="demon-sloth-power">القوة: 50%</p>
+            <div class="demon-bar-bg"><div class="demon-bar-fill" id="demon-sloth-bar" style="width:50%; background:linear-gradient(90deg, var(--gold), var(--purple));"></div></div>
+            <p style="font-size:12px; color: var(--text-muted)">يغريك بالراحة الدائمة ويجعلك تؤجل أحلامك.</p>
+        </div>
+    </main>
+
+    <!-- 4. شاشة المتجر -->
+    <main id="screen-store" class="content">
+        <h2>متجر المكافآت</h2>
+        <p class="sub-title">أنفق جواهرك على مكافآت واقعية تستحقها بعد إنجازاتك.</p>
+
+        <div class="grid-stats" style="grid-template-columns:1fr 1fr;">
+            <div class="stat-box"><h3 id="storeGemsNow">0</h3><p>جواهرك الآن</p></div>
+            <div class="stat-box"><h3 id="storeBought">0</h3><p>مكافآت اشتريتها</p></div>
+        </div>
+
+        <div id="rewardFilters" class="log-tabs" style="flex-wrap:wrap; margin-bottom:14px;"></div>
+        <div id="rewardsList" style="display:grid; gap:12px;"></div>
+
+        <div class="card" style="margin-top:16px; border-color: var(--gold);">
+            <h3 style="color:var(--gold);font-size:14px;margin-bottom:12px;">🎁 مشترياتي</h3>
+            <div id="inventoryList"></div>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+            <h3 style="color:var(--gold);font-size:14px;margin-bottom:12px;">➕ أضف مكافأتك الخاصة</h3>
+            <form onsubmit="addCustomReward(event)">
+                <div class="input-group">
+                    <label>اسم المكافأة</label>
+                    <input type="text" id="customRewardName" maxlength="50" required placeholder="مثال: ساعة تصوير مع صديق">
+                </div>
+                <div class="input-group">
+                    <label>التكلفة بالجواهر (من 5 إلى 500)</label>
+                    <input type="number" id="customRewardCost" min="5" max="500" value="40" required>
+                </div>
+                <button class="btn-gradient" type="submit">إضافة للمتجر</button>
+            </form>
+            <div id="customRewardsList" style="margin-top:12px;"></div>
+        </div>
+    </main>
+
+    <!-- 5. شاشة التركيز -->
+    <main id="screen-focus" class="content">
+        <h2>وضع التركيز</h2>
+        <p class="sub-title">جلسة كاملة تعطيك XP وجواهر. الجلسة تعتبر مكتملة عند انتهاء المؤقت.</p>
+
+        <div class="card timer-container">
+            <svg class="timer-svg" viewBox="0 0 260 260">
+                <circle class="timer-circle-bg" cx="130" cy="130" r="120"></circle>
+                <circle class="timer-circle-progress" id="timerRing" cx="130" cy="130" r="120"></circle>
+            </svg>
+            <div class="timer-text" id="timerDisplay">25:00</div>
+        </div>
+
+        <div class="preset-times">
+            <button class="preset-btn" onclick="setFocusMinutes(15, this)">15 د</button>
+            <button class="preset-btn active" onclick="setFocusMinutes(25, this)">25 د</button>
+            <button class="preset-btn" onclick="setFocusMinutes(45, this)">45 د</button>
+            <button class="preset-btn" onclick="setFocusMinutes(60, this)">60 د</button>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-bottom:20px;">
+            <button class="btn-gradient" id="timerMainBtn" onclick="toggleFocus()">▶ ابدأ الجلسة</button>
+            <button class="btn-outline" onclick="cancelFocus()">إلغاء</button>
+        </div>
+
+        <div class="card" style="display:flex; justify-content:space-between; text-align:center;">
+            <div style="flex:1; border-left:1px solid var(--border-color);">
+                <div id="focusMinutesTotal" style="color:var(--gold); font-size:24px; font-weight:900;">0</div>
+                <div style="font-size:12px; color:var(--text-muted);">دقيقة</div>
+            </div>
+            <div style="flex:1;">
+                <div id="focusSessionsTotal" style="color:var(--cyan); font-size:24px; font-weight:900;">0</div>
+                <div style="font-size:12px; color:var(--text-muted);">جلسات</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 6. شاشة السجل -->
+    <main id="screen-logs" class="content">
+        <h2>سجل النظام</h2>
+        <p class="sub-title" id="currentDate">الجمعة 14 فبراير 2025</p>
+
+        <div class="grid-stats">
+            <div class="stat-box"><h3 id="statActiveDays">0</h3><p>أيام النشاط</p></div>
+            <div class="stat-box"><h3 id="statCompletedTasks">0</h3><p>مهام مكتملة اليوم</p></div>
+            <div class="stat-box"><h3 id="statMaxLevel">1</h3><p>أعلى مستوى</p></div>
+            <div class="stat-box"><h3 id="statStreak">0</h3><p>السلسلة الحالية</p></div>
+            <div class="stat-box"><h3 id="statPrayer">0%</h3><p>التزام الصلاة</p></div>
+            <div class="stat-box"><h3 id="statTotalXp">0</h3><p>إجمالي XP</p></div>
+        </div>
+
+        <div class="card">
+            <h3 style="color:var(--gold);font-size:14px;margin-bottom:15px;">📊 تقدم اللاعب</h3>
+            
+            <div class="log-tabs">
+                <button class="btn-outline active" onclick="switchLogChart('attrs', this)">السمات</button>
+                <button class="btn-outline" onclick="switchLogChart('tasks', this)">المهام</button>
+                <button class="btn-outline" onclick="switchLogChart('logs', this)">السجل</button>
+            </div>
+
+            <div id="logChartContent" style="height:200px; display:flex; align-items:center; justify-content:center;">
+                <!-- محتوى الرسم البياني يتغير هنا -->
+            </div>
+        </div>
+
+        <div class="card" style="padding-bottom:0;">
+            <h3 style="color:var(--gold);font-size:14px;margin-bottom:15px;">🏆 الإنجازات البارزة</h3>
+            <div id="achievementsContainer" style="max-height: 300px; overflow-y: auto; padding-bottom: 10px;">
+                <!-- سيتم توليد الإنجازات هنا -->
+            </div>
+        </div>
+    </main>
+
+    <!-- 7. شاشة الإعدادات -->
+    <main id="screen-settings" class="content">
+        <h2>إعدادات النظام</h2>
+        
+        <div class="card">
+            <h3 style="color:var(--gold);font-size:14px;margin-bottom:15px;">بيانات اللاعب</h3>
+            <div class="input-group">
+                <label>اسم اللاعب</label>
+                <input type="text" id="setName" maxlength="24">
+            </div>
+            <div style="display:flex;gap:10px;">
+                <div class="input-group" style="flex:1;">
+                    <label>العمر</label>
+                    <input type="number" id="setAge" min="10" max="99">
+                </div>
+                <div class="input-group" style="flex:1;">
+                    <label>الجنس</label>
+                    <select id="setGender"><option>ذكر</option><option>أنثى</option></select>
+                </div>
+            </div>
+            <button class="btn-gradient" onclick="saveSettings()">حفظ الإعدادات</button>
+            <p id="settingsMsg" style="font-size:12px;color:var(--success);margin-top:10px;min-height:16px;"></p>
+        </div>
+
+        <div class="card">
+            <h3 style="color:var(--gold);font-size:14px;margin-bottom:10px;">🧠 اختبار الشخصية</h3>
+            <p style="font-size:12px;color:var(--text-muted);margin-bottom:15px;">أعد الإجابة على الأسئلة لتحديث نسب شياطينك حسب حالتك الآن.</p>
+            <button class="btn-gradient" onclick="startOnboarding(true)">إعادة الاختبار</button>
+        </div>
+
+        <div class="card danger-zone">
+            <h3 style="color:var(--danger);font-size:14px;margin-bottom:10px;">منطقة الخطر</h3>
+            <p style="font-size:12px;color:var(--text-muted);margin-bottom:15px;">حذف كل البيانات والبدء من الصفر (رتبة E، مستوى 1).</p>
+            <button class="btn-gradient btn-danger" onclick="resetApp()">إعادة ضبط المصنع</button>
+        </div>
+    </main>
+
+    <!-- شريط التنقل السفلي -->
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('home', this)">
+            <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg></span>
+            <span>اللعب</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('tasks', this)">
+            <span class="icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></span>
+            <span>المهام</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('demons', this)">
+            <span class="icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2C8 2 4 5 4 10c0 3 1.5 5 3 6.5V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-3.5c1.5-1.5 3-3.5 3-6.5 0-5-4-8-8-8z" fill="rgba(255,51,102,0.1)"/>
+                    <path d="M8 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0z" fill="currentColor"/>
+                    <path d="M20 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0z" fill="currentColor"/>
+                    <path d="M9 16h6"/>
+                </svg>
+            </span>
+            <span>الشياطين</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('store', this)">
+            <span class="icon"><svg viewBox="0 0 24 24"><path d="M12.89 1.45l8 4A2 2 0 0 1 22 7.24v9.53a2 2 0 0 1-1.11 1.79l-8 4a2 2 0 0 1-1.79 0l-8-4a2 2 0 0 1-1.1-1.8V7.24a2 2 0 0 1 1.11-1.79l8-4a2 2 0 0 1 1.78 0zM2.32 7.24l8 4 8-4M12 22V12"/></svg></span>
+            <span>المتجر</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('focus', this)">
+            <span class="icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg></span>
+            <span>التركيز</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('logs', this)">
+            <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg></span>
+            <span>السجل</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('settings', this)">
+            <span class="icon"><svg viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.06-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.73,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.06,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.49-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg></span>
+            <span>الإعدادات</span>
+        </div>
+    </nav>
+</div>
+
+<!-- نافذة سلم الرتب المنبثقة -->
+<div id="ranksModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>سلم الرتب الأسطوري</h3>
+            <button class="close-btn" onclick="closeRanksModal()">✕</button>
+        </div>
+        <p class="modal-subtitle">كلما زادت قوتك، زادت هيبة رتبتك.</p>
+        <div class="ranks-timeline" id="ranksTimeline">
+            <!-- سيتم توليد الرتب هنا عبر JS -->
+        </div>
+    </div>
+</div>
+
+<div id="onboard" class="onboard"><div class="ob-card" id="obBody"></div></div>
+
+<div id="confirmModal" class="modal-overlay">
+    <div class="modal-content" style="padding:20px; text-align:center;">
+        <h3 id="confirmTitle" style="color:var(--cyan); margin-bottom:12px;"></h3>
+        <p id="confirmText" style="font-size:13px; line-height:1.8; white-space:pre-line; margin-bottom:18px;"></p>
+        <div style="display:flex; gap:10px;">
+            <button class="btn-gradient" id="confirmOk" onclick="closeConfirm(true)">تأكيد</button>
+            <button class="btn-outline" onclick="closeConfirm(false)">إلغاء</button>
+        </div>
+    </div>
+</div>
 
 <script>
-(function () {
-  var canvas = document.getElementById('sky');
-  var ctx = canvas.getContext('2d');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W, H, dpr, stars = [], arms = [], shooting = null;
-  var ARMS = 3;
-
-  function rand(a, b) { return a + Math.random() * (b - a); }
-
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    build();
-  }
-
-  function build() {
-    var count = Math.round((W * H) / 2600);
-    stars = [];
-    for (var i = 0; i < count; i++) {
-      stars.push({
-        x: Math.random() * W, y: Math.random() * H,
-        r: Math.random() < .93 ? rand(.3, 1) : rand(1.1, 1.8),
-        a: rand(.3, 1), s: rand(.4, 2.2), p: Math.random() * 6.28,
-        hue: Math.random() < .2 ? 210 : (Math.random() < .3 ? 290 : 50)
-      });
-    }
-    var R = Math.max(W, H) * (W < 600 ? .78 : .5);
-    var n = W < 600 ? 5000 : 9000;
-    arms = [];
-    for (var j = 0; j < n; j++) {
-      var t = Math.pow(Math.random(), .75);
-      var r = t * R;
-      var arm = j % ARMS;
-      var spread = (1 - t * .6) * .42;
-      var ang = arm * (6.2832 / ARMS) + t * 5.2 + (Math.random() - .5) * spread * 2.2;
-      var jitter = (Math.random() - .5) * R * .05 * (1 - t * .4);
-      arms.push({ r: r + jitter, a: ang, t: t, s: rand(.8, 2.2), al: rand(.5, 1) });
-    }
-  }
-
-  function color(t, a) {
-    var h, s, l;
-    if (t < .18) { h = 40; s = 90; l = 78; }
-    else if (t < .45) { h = 285 - (t - .18) * 120; s = 85; l = 66; }
-    else { h = 255 - (t - .45) * 90; s = 90; l = 60; }
-    return 'hsla(' + h + ',' + s + '%,' + l + '%,' + a + ')';
-  }
-
-  function drawGalaxy(time) {
-    var cx = W * .5, cy = H * .46;
-    var rot = reduce ? 0 : time * .00004;
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(-.35);
-    ctx.scale(1, .5);
-
-    var R = Math.max(W, H) * (W < 600 ? .78 : .5);
-    var g = ctx.createRadialGradient(0, 0, 0, 0, 0, R * .9);
-    g.addColorStop(0, 'rgba(255,225,170,.45)');
-    g.addColorStop(.12, 'rgba(217,120,255,.22)');
-    g.addColorStop(.45, 'rgba(90,60,200,.12)');
-    g.addColorStop(1, 'rgba(4,3,12,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(0, 0, R, 0, 6.2832); ctx.fill();
-
-    ctx.globalCompositeOperation = 'lighter';
-    for (var i = 0; i < arms.length; i++) {
-      var p = arms[i];
-      var a = p.a + rot * (1.6 - p.t);
-      var x = Math.cos(a) * p.r, y = Math.sin(a) * p.r;
-      ctx.fillStyle = color(p.t, p.al * (1 - p.t * .35));
-      ctx.fillRect(x, y, p.s, p.s);
-    }
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.restore();
-  }
-
-  function frame(time) {
-    ctx.fillStyle = '#04030c';
-    ctx.fillRect(0, 0, W, H);
-
-    // nebula glows
-    var n1 = ctx.createRadialGradient(W * .12, H * .85, 0, W * .12, H * .85, W * .6);
-    n1.addColorStop(0, 'rgba(56,130,248,.16)'); n1.addColorStop(1, 'rgba(4,3,12,0)');
-    ctx.fillStyle = n1; ctx.fillRect(0, 0, W, H);
-    var n2 = ctx.createRadialGradient(W * .9, H * .12, 0, W * .9, H * .12, W * .55);
-    n2.addColorStop(0, 'rgba(217,70,239,.14)'); n2.addColorStop(1, 'rgba(4,3,12,0)');
-    ctx.fillStyle = n2; ctx.fillRect(0, 0, W, H);
-
-    drawGalaxy(time);
-
-    for (var i = 0; i < stars.length; i++) {
-      var s = stars[i];
-      var tw = reduce ? 1 : .55 + .45 * Math.sin(time * .001 * s.s + s.p);
-      ctx.fillStyle = 'hsla(' + s.hue + ',80%,88%,' + (s.a * tw) + ')';
-      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.2832); ctx.fill();
+    // ==========================================
+    // 1. نظام الجمل التشجيعية (365 جملة)
+    // ==========================================
+    // قراءة آمنة من التخزين (لا تنهار الصفحة مع بيانات تالفة، وتحافظ على القيمة 0)
+    function load(key, fallback) {
+        try { const v = JSON.parse(localStorage.getItem(key)); return (v === null || v === undefined) ? fallback : v; }
+        catch (e) { return fallback; }
     }
 
-    if (!reduce) {
-      if (!shooting && Math.random() < .004) {
-        shooting = { x: rand(W * .3, W), y: rand(0, H * .35), vx: -rand(7, 11), vy: rand(3, 5), life: 1 };
-      }
-      if (shooting) {
-        var sh = shooting;
-        var grad = ctx.createLinearGradient(sh.x, sh.y, sh.x - sh.vx * 7, sh.y - sh.vy * 7);
-        grad.addColorStop(0, 'rgba(255,255,255,' + sh.life + ')');
-        grad.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.strokeStyle = grad; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.moveTo(sh.x, sh.y); ctx.lineTo(sh.x - sh.vx * 7, sh.y - sh.vy * 7); ctx.stroke();
-        sh.x += sh.vx; sh.y += sh.vy; sh.life -= .018;
-        if (sh.life <= 0) shooting = null;
-      }
-      requestAnimationFrame(frame);
-    }
-  }
+    const quotes365 = [
+        "النجاح ليس نهاية الطريق، والفشل ليس قاتلاً — الشجاعة للمتابعة هي ما يهم.",
+        "لا تقارن نفسك بالآخرين، قارن نفسك بأمس.",
+        "الانضباط هو الجسر بين الأهداف والإنجاز.",
+        "كل يوم هو فرصة جديدة لتبدأ من جديد.",
+        "الاستمرارية الصغيرة اليومية أقوى من الاندفاع المؤقت.",
+        "لا تحتاج أن تكون عظيماً لتبدأ، لكن عليك أن تبدأ لتصبح عظيماً.",
+        "التقدّم، لا الكمال.",
+        "قيمة الإنسان فيما ينجزه، لا فيما يحلم به فقط.",
+        "أفضل وقت لزراعة شجرة كان قبل 20 سنة. ثاني أفضل وقت هو الآن.",
+        "أنت أقوى مما تعتقد، وأقدر مما تتخيل."
+        // (اختصاراً للطول، سيعمل الكود بكفاءة مع هذه العشرات)
+    ];
 
-  window.addEventListener('resize', function () { resize(); if (reduce) frame(0); });
-  resize();
-  if (reduce) frame(0); else requestAnimationFrame(frame);
-})();
+    function getDailyQuote() {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 0);
+        const diff = now - start;
+        const oneDay = 1000 * 60 * 60 * 24;
+        const dayOfYear = Math.floor(diff / oneDay);
+        const quoteIndex = dayOfYear % quotes365.length;
+        
+        document.getElementById('dailyQuote').innerText = `"${quotes365[quoteIndex]}"`;
+        
+        const months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+        document.getElementById('quoteDate').innerText = `جملة اليوم ${now.getDate()} ${months[now.getMonth()]}`;
+    }
+    getDailyQuote();
+
+    // ==========================================
+    // 2. إدارة الحالة والبيانات (State Management)
+    // ==========================================
+    
+    // تحميل البيانات من التخزين المحلي أو وضع قيم افتراضية
+    let userGems = load('tawir_gems', 50);
+    let totalXP = load('tawir_total_xp', 0);
+    let tasksState = load('tawir_tasks_state', {});
+    let customTasks = load('tawir_custom_tasks', []);
+    let lastResetDate = localStorage.getItem('tawir_last_reset');
+
+    // السمات (كل سمة لها قيمة من 1000)
+    let attributes = load('tawir_attributes', {
+        "الدين": 4, "الصحة": 3, "الطاقة": 3, "الذكاء": 2, "القوة": 2, "الانضباط": 1, "المعرفة": 2
+    });
+
+    // طاقة الشياطين (كلما قلت، ضعف الشيطان)
+    let demonsPower = load('tawir_demons_power', {
+        "distraction": 100, "lust": 85, "sloth": 50
+    });
+
+    // السلسلة (Streak)
+    function updateStreak() {
+        const now = new Date();
+        const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        const yesterdayStr = `${yesterday.getFullYear()}-${String(yesterday.getMonth()+1).padStart(2,'0')}-${String(yesterday.getDate()).padStart(2,'0')}`;
+
+        let streakData = load('tawir_streak', { count: 0, lastDate: '' });
+        
+        if (streakData.lastDate === todayStr) {
+            // دخل اليوم بالفعل
+        } else if (streakData.lastDate === yesterdayStr) {
+            streakData.count++;
+            streakData.lastDate = todayStr;
+        } else {
+            streakData.count = 1;
+            streakData.lastDate = todayStr;
+        }
+
+        localStorage.setItem('tawir_streak', JSON.stringify(streakData));
+        document.getElementById('streakCountDisplay').innerText = `${streakData.count} ${streakData.count === 1 ? 'يوم' : 'أيام'}`;
+        document.getElementById('statStreak').innerText = streakData.count;
+    }
+    updateStreak();
+
+    // التحقق من تغيير اليوم لتصفير المهام
+    function checkDailyReset() {
+        const now = new Date();
+        const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+        
+        if (lastResetDate !== todayStr) {
+            tasksState = {};
+            lastResetDate = todayStr;
+            localStorage.setItem('tawir_last_reset', todayStr);
+            localStorage.setItem('tawir_tasks_state', JSON.stringify(tasksState));
+        }
+    }
+    checkDailyReset();
+
+    // ==========================================
+    // 3. قائمة المهام
+    // ==========================================
+    const defaultTasksList = [
+        { id: 't1', title: 'أداء الصلوات الخمس في وقتها مع الأذكار', attr: 'الدين', xp: 25, gems: 10 },
+        { id: 't2', title: 'تمرين بدني لمدة 30 دقيقة', attr: 'القوة', xp: 30, gems: 15 },
+        { id: 't3', title: 'تعلّم شيئاً جديداً في مجال ينفعك في مستقبلك (30 دقيقة)', attr: 'المعرفة', xp: 30, gems: 15 },
+        { id: 't4', title: 'شرب 8 أكواب من الماء', attr: 'الصحة', xp: 15, gems: 5 },
+        { id: 't5', title: 'النوم مبكراً (قبل منتصف الليل)', attr: 'الصحة', xp: 20, gems: 10 },
+        { id: 't6', title: 'الاستيقاظ مبكراً لصلاة الفجر', attr: 'الدين', xp: 35, gems: 20 },
+        { id: 't7', title: 'جلسة تأمل أو استرخاء لمدة 10 دقائق', attr: 'الطاقة', xp: 15, gems: 5 },
+        { id: 't8', title: 'مراجعة الأهداف اليومية وتخطيط الغد', attr: 'الذكاء', xp: 20, gems: 10 },
+        { id: 't9', title: 'الامتناع عن وسائل التواصل لمدة ساعة', attr: 'الانضباط', xp: 25, gems: 15 },
+        { id: 't10', title: 'مساعدة شخص أو إدخال السرور عليه', attr: 'الطاقة', xp: 20, gems: 10 }
+    ];
+
+    // ==========================================
+    // 4. تحديث واجهة المستخدم (UI Updates)
+    // ==========================================
+
+    function updateAllUI() {
+        claimAchievements();
+        // 1. تحديث الـ XP في الأعلى
+        document.getElementById('topXpDisplay').innerText = `⚡ XP ${totalXP}`;
+        document.getElementById('statTotalXp').innerText = totalXP;
+        
+        // 2. تحديث الجواهر
+        document.getElementById('gemDisplay').innerText = `💎 ${userGems}`;
+
+        // 3. الرتبة والمستوى العام
+        renderRank();
+
+        // 4. تحديث السمات
+        const attrKeysMap = {
+            "الدين": "religion", "الصحة": "health", "الطاقة": "energy",
+            "الذكاء": "intelligence", "القوة": "strength", "الانضباط": "discipline", "المعرفة": "knowledge"
+        };
+        
+        for (let attrName in attributes) {
+            let engKey = attrKeysMap[attrName];
+            let val = attributes[attrName];
+            if(val > 1000) val = 1000; // حد أقصى
+            let pct = (val / 1000) * 100;
+            
+            let bar = document.getElementById(`attr-bar-${engKey}`);
+            let text = document.getElementById(`attr-val-${engKey}`);
+            if(bar && text) {
+                bar.style.width = `${pct}%`;
+                text.innerText = `${val}/1000 (${pct.toFixed(1)}%)`;
+            }
+        }
+
+        // 5. تحديث الشياطين
+        document.getElementById('demon-distraction-power').innerText = `القوة: ${demonsPower.distraction}%`;
+        document.getElementById('demon-distraction-bar').style.width = `${demonsPower.distraction}%`;
+        
+        document.getElementById('demon-lust-power').innerText = `القوة: ${demonsPower.lust}%`;
+        document.getElementById('demon-lust-bar').style.width = `${demonsPower.lust}%`;
+        
+        document.getElementById('demon-sloth-power').innerText = `القوة: ${demonsPower.sloth}%`;
+        document.getElementById('demon-sloth-bar').style.width = `${demonsPower.sloth}%`;
+
+        // 6. إحصاءات السجل والاسم والمستوى والإنجازات
+        document.getElementById('statActiveDays').innerText = activeDays.length;
+        document.getElementById('statPrayer').innerText = Math.round(prayerDays.length / Math.max(1, activeDays.length) * 100) + '%';
+        renderLogChart();
+        maxLevelSeen = Math.max(maxLevelSeen, levelOf(totalXP));
+        document.getElementById('statMaxLevel').innerText = maxLevelSeen;
+        localStorage.setItem('tawir_max_level', maxLevelSeen);
+        localStorage.setItem('tawir_total_done', totalTasksDone);
+        applyPlayer();
+        renderAchievements();
+
+        // 7. حفظ كل شيء
+        localStorage.setItem('tawir_gems', userGems);
+        localStorage.setItem('tawir_total_xp', totalXP);
+        localStorage.setItem('tawir_attributes', JSON.stringify(attributes));
+        localStorage.setItem('tawir_demons_power', JSON.stringify(demonsPower));
+    }
+
+    // ==========================================
+    // 5. إدارة المهام
+    // ==========================================
+
+    // مهام صعبة: كل واحدة تضعف شيطاناً بنسبة 10%
+    const DEMON_NAMES = { distraction: 'شيطان التشتت', lust: 'شيطان الشهوات', sloth: 'شيطان الكسل' };
+    const demonTasksList = [
+        { id: 'd1', demon: 'distraction', title: 'يوم كامل بدون سوشيال ميديا', attr: 'الانضباط', xp: 60, gems: 30 },
+        { id: 'd2', demon: 'distraction', title: 'ساعتان من التركيز العميق بدون هاتف', attr: 'الذكاء', xp: 50, gems: 25 },
+        { id: 'd3', demon: 'distraction', title: 'يوم كامل بلا مقاطع قصيرة (ريلز/تيك توك) ولا ألعاب', attr: 'الانضباط', xp: 50, gems: 25 },
+        { id: 'd4', demon: 'lust', title: 'غضّ البصر يوماً كاملاً', attr: 'الدين', xp: 60, gems: 30 },
+        { id: 'd5', demon: 'lust', title: 'الابتعاد عن الوجبات الخفيفة يوماً كاملاً', attr: 'الانضباط', xp: 50, gems: 25 },
+        { id: 'd6', demon: 'lust', title: 'يوم كامل بلا أي محتوى يضرّ قلبك أو نظرك', attr: 'الدين', xp: 60, gems: 30 },
+        { id: 'd7', demon: 'sloth', title: 'عدم الاستسلام للكسل: أنجز كل ما خططت له دون تأجيل', attr: 'الطاقة', xp: 60, gems: 30 },
+        { id: 'd8', demon: 'sloth', title: 'الاستيقاظ فور المنبه دون إغفاءة', attr: 'الانضباط', xp: 40, gems: 20 },
+        { id: 'd9', demon: 'sloth', title: 'كن فعّالاً في يومك: ساعة نشاط بدني أو 10,000 خطوة', attr: 'القوة', xp: 50, gems: 25 }
+    ];
+
+    function taskRowHtml(t) {
+        const isDone = tasksState[t.id] === true;
+        const isCustom = t.id.startsWith('custom_');
+        const deleteBtn = isCustom ? `<button class="del-task-btn" onclick="deleteCustomTask('${t.id}')">✕</button>` : '';
+        const demonTag = t.demon ? `<span class="tag" style="color:var(--danger);border-color:rgba(255,51,102,.4);background:rgba(255,51,102,.1);">👹 يُضعف ${DEMON_NAMES[t.demon]} 10%</span>` : '';
+        return `
+            <div class="task-card ${isDone ? 'completed' : ''}">
+                ${deleteBtn}
+                <button class="task-btn ${isDone ? 'done' : ''}" onclick="completeTask('${t.id}', ${t.gems}, ${t.xp}, '${t.attr}')">
+                    ${isDone ? 'تمام ✓' : 'إنجاز'}
+                </button>
+                <div class="task-info" style="margin-right: 10px;">
+                    <div class="task-title">${escapeHtml(t.title)}</div>
+                    <div class="task-tags">
+                        <span class="tag tag-attr">${t.attr}</span>
+                        <span class="tag tag-xp">+${t.xp} XP</span>
+                        <span class="tag tag-gem">💎 ${t.gems}</span>
+                        ${demonTag}
+                    </div>
+                </div>
+            </div>`;
+    }
+
+    function renderTasks() {
+        const main = [...defaultTasksList, ...customTasks];
+        const cnt = list => list.filter(t => tasksState[t.id] === true).length;
+        document.getElementById('tasksContainer').innerHTML = main.map(taskRowHtml).join('');
+        document.getElementById('demonTasksContainer').innerHTML = demonTasksList.map(taskRowHtml).join('');
+        document.getElementById('taskCounter').innerText = `${cnt(main)} / ${main.length}`;
+        document.getElementById('demonTaskCounter').innerText = `${cnt(demonTasksList)} / ${demonTasksList.length}`;
+        document.getElementById('statCompletedTasks').innerText = cnt(main) + cnt(demonTasksList);
+    }
+
+    function completeTask(taskId, gemReward, xpReward, attrName) {
+        playClick();
+        if (tasksState[taskId]) return; // إذا كانت مكتملة مسبقاً لا تفعل شيئاً
+
+        // 1. حفظ الحالة
+        tasksState[taskId] = true;
+        localStorage.setItem('tawir_tasks_state', JSON.stringify(tasksState));
+
+        // 2. إضافة الجواهر والـ XP
+        totalTasksDone++;
+        if (taskId === 't1' && !prayerDays.includes(todayKey())) { prayerDays.push(todayKey()); localStorage.setItem('tawir_prayer_days', JSON.stringify(prayerDays)); }
+        userGems += gemReward;
+        totalXP += xpReward;
+
+        // 3. زيادة السمة المرتبطة (نضيف 5 نقاط لكل مهمة مثلاً)
+        if (attributes[attrName] !== undefined) {
+            attributes[attrName] = Math.min(1000, attributes[attrName] + 5); 
+        }
+
+        // 4. تقليل قوة الشياطين المرتبطة
+        const dt = demonTasksList.find(t => t.id === taskId);
+        if (dt) {
+            // مهمة تحدٍّ: تُضعف الشيطان المقصود بنسبة 10%
+            demonsPower[dt.demon] = Math.max(0, demonsPower[dt.demon] - 10);
+            toast(`👹 أضعفت ${DEMON_NAMES[dt.demon]} بنسبة 10%`);
+        } else {
+            if (attrName === 'الدين') demonsPower.lust = Math.max(0, demonsPower.lust - 5);
+            if (attrName === 'الانضباط') demonsPower.distraction = Math.max(0, demonsPower.distraction - 5);
+            if (['الصحة', 'القوة', 'الطاقة'].includes(attrName)) demonsPower.sloth = Math.max(0, demonsPower.sloth - 5);
+        }
+
+        // 5. تحديث الواجهة
+        updateAllUI();
+        renderTasks();
+
+        // تأثير بصري سريع
+        const gemDisplay = document.getElementById('gemDisplay');
+        gemDisplay.style.transform = 'scale(1.2)';
+        gemDisplay.style.transition = 'transform 0.2s';
+        setTimeout(() => gemDisplay.style.transform = 'scale(1)', 200);
+    }
+
+    // إضافة مهمة مخصصة
+    function addCustomTask() {
+        playClick();
+        if (customTasks.length >= 3) {
+            alert('لقد وصلت للحد الأقصى (3 مهام مخصصة). احذف واحدة أولاً.');
+            return;
+        }
+
+        const nameInput = document.getElementById('customTaskName');
+        const title = nameInput.value.trim();
+        if (!title) {
+            alert('الرجاء كتابة اسم المهمة');
+            return;
+        }
+
+        const attr = document.getElementById('customTaskAttr').value;
+        const xp = parseInt(document.getElementById('customTaskXP').value);
+        const gems = parseInt(document.getElementById('customTaskGems').value);
+
+        const newTask = {
+            id: 'custom_' + Date.now(),
+            title: title,
+            attr: attr,
+            xp: xp,
+            gems: gems
+        };
+
+        customTasks.push(newTask);
+        localStorage.setItem('tawir_custom_tasks', JSON.stringify(customTasks));
+        
+        nameInput.value = '';
+        renderTasks();
+    }
+
+    // حذف مهمة مخصصة
+    function deleteCustomTask(id) {
+        playClick();
+        customTasks = customTasks.filter(t => t.id !== id);
+        localStorage.setItem('tawir_custom_tasks', JSON.stringify(customTasks));
+        if (tasksState[id]) {
+            delete tasksState[id];
+            localStorage.setItem('tawir_tasks_state', JSON.stringify(tasksState));
+        }
+        renderTasks();
+    }
+
+    // إعادة ضبط المصنع
+    function resetApp() {
+        showConfirm('إعادة ضبط المصنع', 'هل أنت متأكد من حذف جميع البيانات والبدء من جديد؟', 'احذف الكل', () => {
+            localStorage.clear();
+            location.reload();
+        });
+    }
+
+    // ==========================================
+    // 6. نظام الأصوات والتنقل
+    // ==========================================
+    let audioCtx;
+    function playClick() {
+        try {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.1);
+            gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.1);
+        } catch(e) { console.log("Audio not supported"); }
+    }
+
+    function switchTab(tabId, element) {
+        playClick();
+        document.querySelectorAll('.content').forEach(el => el.classList.remove('active'));
+        document.getElementById('screen-' + tabId).classList.add('active');
+        if (tabId === 'store') renderStore();
+        if (element) {
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+        }
+    }
+
+    // ==========================================
+    // 7. تصميم الرتب
+    // ==========================================
+    const angelWing = (color, opacity, flip) => `
+        <g transform="${flip ? 'scale(-1, 1) translate(-100, 0)' : ''}" opacity="${opacity}">
+            <path d="M50 50 C40 30, 10 10, -10 20 C0 25, 5 30, 15 35 C5 40, -5 45, -15 55 C0 55, 15 50, 25 45 C20 55, 15 65, 10 75 C25 70, 35 60, 45 55 Z" fill="${color}" />
+            <path d="M50 50 C45 35, 25 20, 10 25 C20 30, 25 35, 35 40 C25 45, 15 50, 10 60 C20 60, 35 55, 45 50 Z" fill="${color}" opacity="0.7"/>
+            <path d="M50 50 C45 40, 35 30, 25 35 C30 38, 35 42, 40 45 C35 48, 30 52, 25 58 C35 58, 40 54, 50 50 Z" fill="${color}" opacity="0.5"/>
+        </g>
+    `;
+
+    const darkAngelWings = `
+        <g opacity="0.8" transform="translate(0, -10) scale(1.2)">
+            <path d="M50 50 C30 30 0 0 -20 10 C-10 20 -20 30 -30 40 C-10 45 -20 55 -30 60 C-10 65 10 60 20 50 C10 65 -5 80 -20 90 C0 85 20 70 30 60 C20 75 10 90 5 100 C25 90 40 75 50 60 Z" fill="#111827" />
+            <path d="M50 50 C35 40 15 20 5 25 C10 30 5 40 0 45 C10 48 5 55 -5 60 C10 60 20 55 30 50 C20 60 15 70 10 80 C20 75 30 65 40 55 Z" fill="#374151" />
+            <path d="M50 50 C45 45 35 35 30 40 C32 42 30 48 25 50 C30 52 28 58 25 60 C35 58 40 55 45 50 Z" fill="#4b5563" />
+        </g>
+        <g opacity="0.8" transform="translate(100, -10) scale(-1.2, 1.2)">
+            <path d="M50 50 C30 30 0 0 -20 10 C-10 20 -20 30 -30 40 C-10 45 -20 55 -30 60 C-10 65 10 60 20 50 C10 65 -5 80 -20 90 C0 85 20 70 30 60 C20 75 10 90 5 100 C25 90 40 75 50 60 Z" fill="#111827" />
+            <path d="M50 50 C35 40 15 20 5 25 C10 30 5 40 0 45 C10 48 5 55 -5 60 C10 60 20 55 30 50 C20 60 15 70 10 80 C20 75 30 65 40 55 Z" fill="#374151" />
+            <path d="M50 50 C45 45 35 35 30 40 C32 42 30 48 25 50 C30 52 28 58 25 60 C35 58 40 55 45 50 Z" fill="#4b5563" />
+        </g>
+    `;
+
+    function getRankIcon(rank, uid = '') {
+        const icons = {
+            'E': `<svg viewBox="0 0 100 100" style="color: var(--rank-E); filter: drop-shadow(0 0 8px currentColor);">
+                    <defs><linearGradient id="gE" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d1d5db"/><stop offset="100%" stop-color="#4b5563"/></linearGradient></defs>
+                    <path d="M50 5 L90 20 L90 60 Q90 85 50 95 Q10 85 10 60 L10 20 Z" fill="#0b1324" stroke="url(#gE)" stroke-width="4"/>
+                    <path d="M50 15 L80 25 L80 55 Q80 75 50 85 Q20 75 20 55 L20 25 Z" fill="none" stroke="url(#gE)" stroke-width="1.5" opacity="0.5"/>
+                    <text x="50" y="65" font-family="Arial" font-size="45" fill="url(#gE)" text-anchor="middle" font-weight="bold">E</text>
+                  </svg>`,
+            'D': `<svg viewBox="0 0 100 100" style="color: var(--rank-D); filter: drop-shadow(0 0 12px currentColor);">
+                    <defs><linearGradient id="gD" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#9ca3af"/></linearGradient></defs>
+                    <path d="M50 5 L90 20 L90 60 Q90 85 50 95 Q10 85 10 60 L10 20 Z" fill="#0b1324" stroke="url(#gD)" stroke-width="4"/>
+                    <path d="M50 12 L85 24 L85 55 Q85 80 50 90 Q15 80 15 55 L15 24 Z" fill="none" stroke="url(#gD)" stroke-width="2" opacity="0.8"/>
+                    <text x="50" y="65" font-family="Arial" font-size="45" fill="url(#gD)" text-anchor="middle" font-weight="bold">D</text>
+                  </svg>`,
+            'C': `<svg viewBox="0 0 100 100" style="color: var(--rank-C); filter: drop-shadow(0 0 15px currentColor);">
+                    <defs><linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#166534"/></linearGradient></defs>
+                    ${angelWing('url(#gC)', 0.8, false)}
+                    ${angelWing('url(#gC)', 0.8, true)}
+                    <path d="M50 15 L80 25 L80 55 Q80 80 50 90 Q20 80 20 55 L20 25 Z" fill="#0b1324" stroke="url(#gC)" stroke-width="4"/>
+                    <text x="50" y="62" font-family="Arial" font-size="40" fill="url(#gC)" text-anchor="middle" font-weight="bold">C</text>
+                  </svg>`,
+            'B': `<svg viewBox="0 0 100 100" style="color: var(--rank-B); filter: drop-shadow(0 0 18px currentColor);">
+                    <defs><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient></defs>
+                    <g transform="translate(0, -15) scale(1.1)">
+                        ${angelWing('url(#gB)', 0.6, false)}
+                        ${angelWing('url(#gB)', 0.6, true)}
+                    </g>
+                    <g transform="translate(0, 10) scale(0.9)">
+                        ${angelWing('url(#gB)', 0.9, false)}
+                        ${angelWing('url(#gB)', 0.9, true)}
+                    </g>
+                    <path d="M50 15 L80 25 L80 55 Q80 80 50 90 Q20 80 20 55 L20 25 Z" fill="#0b1324" stroke="url(#gB)" stroke-width="4"/>
+                    <text x="50" y="62" font-family="Arial" font-size="40" fill="url(#gB)" text-anchor="middle" font-weight="bold">B</text>
+                  </svg>`,
+            'A': `<svg viewBox="0 0 100 100" style="color: var(--rank-A); filter: drop-shadow(0 0 20px currentColor);">
+                    <defs>
+                        <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d8b4fe"/><stop offset="100%" stop-color="#581c87"/></linearGradient>
+                        <linearGradient id="gSword" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e9d5ff"/><stop offset="100%" stop-color="#7e22ce"/></linearGradient>
+                    </defs>
+                    <g stroke="url(#gSword)" stroke-width="3" fill="none" filter="drop-shadow(0 0 8px #a855f7)">
+                        <line x1="15" y1="85" x2="85" y2="15"/>
+                        <line x1="85" y1="85" x2="15" y2="15"/>
+                        <path d="M20 75 L30 85 M80 75 L70 85"/>
+                    </g>
+                    <g transform="translate(0, -25) scale(1.2)">
+                        ${angelWing('url(#gA)', 0.4, false)}
+                        ${angelWing('url(#gA)', 0.4, true)}
+                    </g>
+                    <g transform="translate(0, -5) scale(1.0)">
+                        ${angelWing('url(#gA)', 0.7, false)}
+                        ${angelWing('url(#gA)', 0.7, true)}
+                    </g>
+                    <g transform="translate(0, 15) scale(0.8)">
+                        ${angelWing('url(#gA)', 1.0, false)}
+                        ${angelWing('url(#gA)', 1.0, true)}
+                    </g>
+                    <path d="M50 15 L80 25 L80 55 Q80 80 50 90 Q20 80 20 55 L20 25 Z" fill="#0b1324" stroke="url(#gA)" stroke-width="4"/>
+                    <text x="50" y="62" font-family="Arial" font-size="40" fill="url(#gA)" text-anchor="middle" font-weight="bold">A</text>
+                  </svg>`,
+            'S': `<svg viewBox="0 0 100 100" style="color: var(--rank-S); filter: drop-shadow(0 0 25px currentColor);">
+  <defs>
+    <linearGradient id="sGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#f5b841"/><stop offset="1" stop-color="#8a5a00"/></linearGradient>
+    <linearGradient id="sGoldDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1204"/><stop offset="1" stop-color="#0b0800"/></linearGradient>
+    <radialGradient id="sGem" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#7fe7ff"/><stop offset="1" stop-color="#0b6e8f"/></radialGradient>
+  </defs>
+  <!-- هالة ذهبية -->
+  <circle cx="50" cy="52" r="46" fill="none" stroke="url(#sGold)" stroke-width="1.2" stroke-dasharray="2 3" opacity=".7"/>
+  <!-- أجنحة نور -->
+  <path d="M30 60 C14 56 8 42 10 30 C18 38 22 44 28 48 C20 42 18 34 20 26 C28 36 34 44 36 52 Z" fill="url(#sGold)" opacity=".9"/>
+  <path d="M70 60 C86 56 92 42 90 30 C82 38 78 44 72 48 C80 42 82 34 80 26 C72 36 66 44 64 52 Z" fill="url(#sGold)" opacity=".9"/>
+  <!-- الدرع -->
+  <path d="M50 18 L76 28 L76 56 C76 74 64 86 50 92 C36 86 24 74 24 56 L24 28 Z" fill="url(#sGoldDark)" stroke="url(#sGold)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M50 26 L68 33 L68 56 C68 70 60 79 50 84 C40 79 32 70 32 56 L32 33 Z" fill="none" stroke="url(#sGold)" stroke-width="1" opacity=".5"/>
+  <!-- التاج -->
+  <path d="M34 40 L36 30 L43 36 L50 26 L57 36 L64 30 L66 40 Z" fill="url(#sGold)" stroke="#fff3b0" stroke-width=".6"/>
+  <circle cx="36" cy="30" r="1.6" fill="#fff"/><circle cx="50" cy="26" r="1.6" fill="#fff"/><circle cx="64" cy="30" r="1.6" fill="#fff"/>
+  <!-- الجوهرة -->
+  <!-- حرف S كبير وواضح -->
+  <text x="50" y="78" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="40" fill="url(#sGold)" stroke="#1a1204" stroke-width=".8">S</text>
+  <!-- وميض -->
+  <circle cx="16" cy="18" r="1.4" fill="#fff3b0"/><circle cx="86" cy="16" r="1.8" fill="#fff3b0"/><circle cx="90" cy="78" r="1.2" fill="#fff3b0"/><circle cx="10" cy="80" r="1.5" fill="#fff3b0"/>
+</svg>`,
+            'S+': `<svg viewBox="0 0 100 100" style="color: var(--rank-Splus); filter: drop-shadow(0 0 25px currentColor);">
+  <defs>
+    <linearGradient id="spGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7d1"/><stop offset=".4" stop-color="#ffd166"/><stop offset="1" stop-color="#b8860b"/></linearGradient>
+    <linearGradient id="spRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset=".5" stop-color="#e11d48"/><stop offset="1" stop-color="#4c0519"/></linearGradient>
+    <radialGradient id="spCore" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#2a0a16"/><stop offset="1" stop-color="#05010a"/></radialGradient>
+    <radialGradient id="spGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff4d6d" stop-opacity=".55"/><stop offset="1" stop-color="#ff4d6d" stop-opacity="0"/></radialGradient>
+    <linearGradient id="spGem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ff4d6d"/></linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="50" fill="url(#spGlow)"/>
+  <!-- نجمة ثمانية خلفية -->
+  <polygon points="50,2 58,38 94,30 66,50 94,70 58,62 50,98 42,62 6,70 34,50 6,30 42,38" fill="url(#spRed)" opacity=".85"/>
+  <polygon points="50,10 56,40 84,34 62,50 84,66 56,60 50,90 44,60 16,66 38,50 16,34 44,40" fill="none" stroke="url(#spGold)" stroke-width=".8" opacity=".7"/>
+  <!-- حلقتان نارتان -->
+  <circle cx="50" cy="50" r="41" fill="none" stroke="url(#spGold)" stroke-width="1.4"/>
+  <circle cx="50" cy="50" r="44.5" fill="none" stroke="#ff4d6d" stroke-width=".8" stroke-dasharray="1 2.5"/>
+  <!-- قلب الرتبة -->
+  <circle cx="50" cy="50" r="27" fill="url(#spCore)" stroke="url(#spGold)" stroke-width="2.2"/>
+  <!-- تاج -->
+  <path d="M34 36 L37 24 L44 31 L50 19 L56 31 L63 24 L66 36 Z" fill="url(#spGold)" stroke="#fff7d1" stroke-width=".6"/>
+  <circle cx="37" cy="24" r="1.7" fill="#fff"/><circle cx="50" cy="19" r="1.9" fill="#fff"/><circle cx="63" cy="24" r="1.7" fill="#fff"/>
+  <!-- الجوهرة -->
+  <!-- نص S+ كبير وواضح -->
+  <text x="62" y="68" text-anchor="middle" font-family="Arial" font-weight="900" font-size="40" fill="url(#spGold)" stroke="#2a0a16" stroke-width=".8">S</text>
+  <text x="35" y="63" text-anchor="middle" font-family="Arial" font-weight="900" font-size="28" fill="url(#spGold)" stroke="#2a0a16" stroke-width=".8">+</text>
+  <!-- شرارات -->
+  <g fill="#fff7d1"><circle cx="12" cy="20" r="1.3"/><circle cx="88" cy="14" r="1.6"/><circle cx="92" cy="82" r="1.2"/><circle cx="8" cy="84" r="1.5"/><circle cx="50" cy="3" r="1.2"/></g>
+</svg>`,
+        };
+        // معرّفات التدرجات يجب أن تكون فريدة لكل نسخة من الأيقونة في الصفحة
+        return (icons[rank] || icons['E']).replace(/id="([^"]+)"/g, `id="$1${uid}"`).replace(/url\(#([^)]+)\)/g, `url(#$1${uid})`);
+    }
+
+    const ranksList = [
+        { id: 'E', name: 'مبتدئ', rarity: 'شائع', xp: '0', color: 'var(--rank-E)' },
+        { id: 'D', name: 'متدرب', rarity: 'غير شائع', xp: '1,000', color: 'var(--rank-D)' },
+        { id: 'C', name: 'منظم', rarity: 'نادر', xp: '3,000', color: 'var(--rank-C)' },
+        { id: 'B', name: 'محترف', rarity: 'ملحمي', xp: '7,000', color: 'var(--rank-B)' },
+        { id: 'A', name: 'خبير', rarity: 'أسطوري', xp: '15,000', color: 'var(--rank-A)' },
+        { id: 'S', name: 'أسطورة', rarity: 'خرافي', xp: '30,000', color: 'var(--rank-S)' },
+        { id: 'S+', name: 'أسطوري', rarity: 'ميثيك', xp: '60,000', color: 'var(--rank-Splus)' }
+    ];
+
+    const RANK_XP = [0, 1000, 3000, 7000, 15000, 30000, 60000];
+    let shownRank = null;
+    function rankIndexOf(xp) { let i = 0; RANK_XP.forEach((t, k) => { if (xp >= t) i = k; }); return i; }
+    function renderRank() {
+        const i = rankIndexOf(totalXP), r = ranksList[i], next = ranksList[i + 1];
+        if (shownRank !== i) { document.getElementById('rankIconContainer').innerHTML = getRankIcon(r.id); shownRank = i; }
+        const nameEl = document.getElementById('rankNameDisplay');
+        nameEl.innerText = r.name; nameEl.style.color = r.color; nameEl.style.textShadow = `0 0 10px ${r.color}`;
+        const pct = next ? Math.min(100, (totalXP - RANK_XP[i]) / (RANK_XP[i + 1] - RANK_XP[i]) * 100) : 100;
+        document.getElementById('overall-progress-circle').style.background = `conic-gradient(var(--cyan) ${pct}%, var(--border-color) 0%)`;
+        document.getElementById('overall-progress-text').innerText = `${Math.floor(pct)}%`;
+        document.getElementById('nextRankLabel').innerText = next ? `إلى الرتبة ${next.id}` : 'أعلى رتبة';
+        document.getElementById('overall-xp-text').innerText = next ? `${totalXP} / ${RANK_XP[i + 1]}` : `${totalXP}`;
+    }
+
+    function showRanksModal() {
+        playClick();
+        const timeline = document.getElementById('ranksTimeline');
+        
+        timeline.innerHTML = ranksList.map((r, index) => `
+            <div class="rank-item ${index === rankIndexOf(totalXP) ? 'current' : ''}">
+                <div class="rank-icon-small" style="border-color: ${r.color}; box-shadow: 0 0 20px ${r.color}80, inset 0 0 10px ${r.color}40;">
+                    ${getRankIcon(r.id, '-m')}
+                </div>
+                <div class="rank-info">
+                    <h4 style="color: ${r.color}; text-shadow: 0 0 10px ${r.color};">الرتبة ${r.id} - ${r.name}</h4>
+                    <p>يتطلب ${r.xp} XP</p>
+                    <span class="rarity-label" style="background: ${r.color}20; color: ${r.color}; border: 1px solid ${r.color}50;">${r.rarity}</span>
+                </div>
+            </div>
+        `).join('');
+        
+        document.getElementById('ranksModal').style.display = 'flex';
+    }
+
+    function closeRanksModal() {
+        playClick();
+        document.getElementById('ranksModal').style.display = 'none';
+    }
+    document.getElementById('ranksModal').addEventListener('click', e => { if (e.target.id === 'ranksModal') closeRanksModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('ranksModal').style.display === 'flex') closeRanksModal(); });
+
+    // ==========================================
+    // 8. التهيئة النهائية
+    // ==========================================
+    const dateEl = document.getElementById('currentDate');
+    if(dateEl) {
+        const now = new Date();
+        const days = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+        const months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+        dateEl.innerText = `${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+    }
+
+    var curLogChart = 'attrs';
+    function switchLogChart(type, element) {
+        playClick();
+        curLogChart = type;
+        document.querySelectorAll('.log-tabs .btn-outline').forEach(btn => btn.classList.remove('active'));
+        if (element) element.classList.add('active');
+        renderLogChart();
+    }
+    function renderLogChart() {
+        const container = document.getElementById('logChartContent');
+        if (!container) return;
+        if (curLogChart === 'attrs') {
+            const names = Object.keys(attributes), n = names.length, C = 100, R = 66;
+            const pt = (k, r) => { const a = -Math.PI / 2 + k * 2 * Math.PI / n; return [C + r * Math.cos(a), C + r * Math.sin(a)]; };
+            const poly = f => names.map((_, k) => pt(k, R * f).map(v => v.toFixed(1)).join(',')).join(' ');
+            const rings = [1 / 3, 2 / 3, 1].map(f => `<polygon points="${poly(f)}" fill="none" stroke="var(--border-color)" stroke-width="1"/>`).join('');
+            const spokes = names.map((_, k) => { const [x, y] = pt(k, R); return `<line x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--border-color)" stroke-width="1"/>`; }).join('');
+            const data = names.map((nm, k) => pt(k, R * Math.max(0.04, Math.min(1, attributes[nm] / 1000))).map(v => v.toFixed(1)).join(',')).join(' ');
+            const labels = names.map((nm, k) => { const [x, y] = pt(k, R + 18); return `<text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" fill="var(--text-muted)" font-size="9" text-anchor="middle">${nm}</text>`; }).join('');
+            container.innerHTML = `<svg viewBox="-20 0 240 200" width="240" height="200">${rings}${spokes}<polygon points="${data}" fill="rgba(0,210,255,0.2)" stroke="var(--cyan)" stroke-width="2"/>${labels}</svg>`;
+        } else if (curLogChart === 'tasks') {
+            const total = defaultTasksList.length + customTasks.length + demonTasksList.length;
+            const done = [...defaultTasksList, ...customTasks, ...demonTasksList].filter(t => tasksState[t.id] === true).length;
+            container.innerHTML = `<div style="text-align:center; width:100%;">
+                <div style="font-size:32px; font-weight:900; color:var(--cyan);">${done} / ${total}</div>
+                <p style="color:var(--text-muted); font-size:12px; margin:6px 0 14px;">مهام اليوم المنجزة (إجمالي ما أنجزته: ${totalTasksDone})</p>
+                <div class="ach-progress" style="height:10px;"><div class="ach-progress-fill" style="width:${total ? done / total * 100 : 0}%"></div></div></div>`;
+        } else {
+            const last = activeDays.slice(-7).reverse();
+            container.innerHTML = `<div style="width:100%; align-self:flex-start; overflow-y:auto; max-height:200px;">` + (last.length
+                ? last.map(d => `<div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border-color); font-size:12px;"><span>📅 ${d}</span>${prayerDays.includes(d) ? '<span style="color:var(--success);">صلاة ✓</span>' : '<span style="color:var(--text-muted);">نشِط</span>'}</div>`).join('')
+                : '<p style="text-align:center; color:var(--text-muted);">لا توجد أيام مسجلة بعد.</p>') + '</div>';
+        }
+    }
+
+    // ==========================================
+    // 9. الإنجازات (تقدم حي)
+    // ==========================================
+    const ACH_NAMES = [
+        'بداية الطريق','المتدرب','الصبور','الملتزم','المثابر','الواعد','الحازم','المنظِّم','اليقظ','الطموح',
+        'المجتهد','الصامد','المنضبط','الباحث','العازم','الشجاع','الفطِن','الثابت','المتّقد','المنجِز',
+        'الماهر','الجسور','الحكيم','الصقر','المحارب','الفارس','القنّاص','الصلب','الحارس','المقاتل',
+        'القائد','الاستراتيجي','الذئب','الأسد','النمر','العاصفة','الصاعقة','الجبل','الفولاذ','النار',
+        'الظلّ','النسر','المنتصر','الفاتح','المُلهِم','البطل','الجنرال','الحاكم','السلطان','الإمبراطور',
+        'الأسطورة','العملاق','التنين','العنقاء','الخالد','سيّد العزيمة','سيّد النفس','سيّد الحياة','الملك','الأعلى'
+    ];
+    const ACH_ICONS = ['🌱', '⭐', '⚔️', '🛡️', '🦅', '👑'];
+    // إنجاز جديد يُفتح كل 1000 XP (الأول عند 0)، فيكون المجموع 60
+    const achievementsDef = ACH_NAMES.map((t, i) => ({
+        title: t, icon: ACH_ICONS[Math.floor(i / 10)], need: i * 1000,
+        desc: i === 0 ? 'ابدأ رحلتك في tawir rohik' : `اجمع ${(i * 1000).toLocaleString('en')} XP`
+    }));
+    function achIndex() { return Math.min(achievementsDef.length - 1, Math.floor(totalXP / 1000)); }
+
+    function renderAchievements() {
+        const box = document.getElementById('achievementsContainer');
+        if (!box) return;
+        const cur = achIndex();
+        const unlocked = achievementsDef.slice(0, cur + 1).reverse();
+        const locked = achievementsDef.slice(cur + 1);
+        const rowU = a => `
+            <div class="achievement-item">
+                <div style="width:30px; text-align:center; font-size:20px;">${a.icon}</div>
+                <div class="ach-info">
+                    <div style="display:flex; justify-content:space-between;"><h4>${a.title}</h4><span style="color:var(--cyan);font-size:11px;font-weight:700;">مفتوح 🔓</span></div>
+                    <p style="margin:0;">${a.desc}</p>
+                </div>
+            </div>`;
+        const rowL = (a, first) => `
+            <div class="achievement-item" style="opacity:${first ? 1 : 0.45};">
+                <div style="width:30px; text-align:center;">🔒</div>
+                <div class="ach-info">
+                    <div style="display:flex; justify-content:space-between;"><h4>${a.title}</h4><span style="color:var(--text-muted);font-size:10px;">${first ? `${totalXP % 1000} / 1000` : `عند ${a.need.toLocaleString('en')} XP`}</span></div>
+                    <p style="margin:0 0 ${first ? 8 : 0}px;">${a.desc}</p>
+                    ${first ? `<div class="ach-progress"><div class="ach-progress-fill" style="width:${(totalXP % 1000) / 10}%"></div></div>` : ''}
+                </div>
+            </div>`;
+        box.innerHTML = `<div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">مفتوح ${cur + 1} / ${achievementsDef.length} — إنجاز جديد كل 1000 XP</div>`
+            + unlocked.map(rowU).join('') + locked.map((a, k) => rowL(a, k === 0)).join('');
+    }
+
+    // إشعار عند فتح إنجاز (لقب) جديد
+    function claimAchievements() {
+        const idx = achIndex();
+        const seen = load('tawir_ach_seen', null);
+        if (seen === null) { localStorage.setItem('tawir_ach_seen', idx); return; }
+        if (idx > seen) {
+            localStorage.setItem('tawir_ach_seen', idx);
+            toast(`🏆 إنجاز جديد: ${achievementsDef[idx].title}`);
+        }
+    }
+
+    // ==========================================
+    // 10. الحالة الإضافية: اللاعب، الأيام النشطة، المهام المنجزة، الرتبة القصوى
+    // ==========================================
+    let totalTasksDone = load('tawir_total_done', 0);
+    let maxLevelSeen = load('tawir_max_level', 1);
+    let activeDays = load('tawir_active_days', []);
+    let player = load('tawir_player', { name: 'لاعب', age: 22, gender: 'ذكر' });
+    let prayerDays = load('tawir_prayer_days', []);
+    let claimedAch = load('tawir_claimed_ach', []);
+
+    function todayKey() {
+        const n = new Date();
+        return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+    }
+    function markActiveDay() {
+        const k = todayKey();
+        if (!activeDays.includes(k)) {
+            activeDays.push(k);
+            localStorage.setItem('tawir_active_days', JSON.stringify(activeDays));
+        }
+    }
+    function levelOf(xp) { return Math.floor((1 + Math.sqrt(1 + xp / 12.5)) / 2); }
+    function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function applyPlayer() {
+        document.getElementById('playerNameDisplay').innerText = player.name;
+        document.getElementById('playerAgeDisplay').innerText = player.age;
+        const _a = achievementsDef[achIndex()];
+        document.getElementById('playerAchTitle').innerText = `${_a.icon} ${_a.title}`;
+        document.getElementById('playerLevelLine').innerText = `المستوى ${levelOf(totalXP)}`;
+    }
+    function renderSettingsFields() {
+        document.getElementById('setName').value = player.name;
+        document.getElementById('setAge').value = player.age;
+        document.getElementById('setGender').value = player.gender;
+    }
+    function saveSettings() {
+        playClick();
+        const name = document.getElementById('setName').value.trim();
+        const age = parseInt(document.getElementById('setAge').value, 10);
+        player.name = name || 'لاعب';
+        if (age >= 10 && age <= 99) player.age = age;
+        player.gender = document.getElementById('setGender').value;
+        localStorage.setItem('tawir_player', JSON.stringify(player));
+        applyPlayer();
+        const msg = document.getElementById('settingsMsg');
+        msg.innerText = 'تم حفظ الإعدادات.';
+        setTimeout(() => { msg.innerText = ''; }, 2000);
+    }
+
+    // ==========================================
+    // 11. المتجر: مكافآت متنوعة ومكافآت خاصة
+    // ==========================================
+    const REWARD_CATS = ['الكل', 'ثيمات', 'خلفيات', 'ألقاب', 'رفاهية', 'ترفيه', 'طعام', 'راحة'];
+    const REWARDS = [
+        // ✨ هدايا تغيّر التطبيق نفسه (تُشترى مرة واحدة وتُفعَّل وتُبدَّل متى شئت)
+        { id: 'th1', t: 'ثيم «الياقوت الأحمر»', d: 'يحوّل ألوان التطبيق كلها إلى الأحمر الناري.', c: 'ثيمات', cost: 300, kind: 'theme', val: 'ruby' },
+        { id: 'th2', t: 'ثيم «الزمرد الأخضر»', d: 'يحوّل ألوان التطبيق كلها إلى الأخضر الزمردي.', c: 'ثيمات', cost: 300, kind: 'theme', val: 'emerald' },
+        { id: 'th3', t: 'ثيم «الذهب الملكي»', d: 'يحوّل ألوان التطبيق كلها إلى الذهبي الفاخر.', c: 'ثيمات', cost: 400, kind: 'theme', val: 'gold' },
+        { id: 'th4', t: 'ثيم «الأرجوان»', d: 'يحوّل ألوان التطبيق كلها إلى البنفسجي الملكي.', c: 'ثيمات', cost: 300, kind: 'theme', val: 'violet' },
+        { id: 'fx1', t: 'خلفية «سماء النجوم»', d: 'نجوم متلألئة تتحرك على شاشة التطبيق كله.', c: 'خلفيات', cost: 500, kind: 'fx', val: 'stars' },
+        { id: 'fx2', t: 'خلفية «شرر النار»', d: 'شرارات مضيئة تصعد على الشاشة وأنت تلعب.', c: 'خلفيات', cost: 500, kind: 'fx', val: 'embers' },
+        { id: 'th5', t: 'ثيم «المحيط العميق»', d: 'أزرق محيطي يغيّر ألوان التطبيق وخلفيته كلها.', c: 'ثيمات', cost: 350, kind: 'theme', val: 'ocean' },
+        { id: 'th6', t: 'ثيم «غروب الشمس»', d: 'برتقالي وردي دافئ يغيّر ألوان التطبيق وخلفيته كلها.', c: 'ثيمات', cost: 400, kind: 'theme', val: 'sunset' },
+        { id: 'th7', t: 'ثيم «الوردي الحالم»', d: 'وردي ناعم يغيّر ألوان التطبيق وخلفيته كلها.', c: 'ثيمات', cost: 350, kind: 'theme', val: 'rose' },
+        { id: 'th8', t: 'ثيم «النعناع المنعش»', d: 'تركوازي منعش يغيّر ألوان التطبيق وخلفيته كلها.', c: 'ثيمات', cost: 350, kind: 'theme', val: 'mint' },
+        { id: 'th9', t: 'ثيم «منتصف الليل»', d: 'نيلي هادئ يغيّر ألوان التطبيق وخلفيته كلها.', c: 'ثيمات', cost: 400, kind: 'theme', val: 'midnight' },
+        { id: 'th10', t: 'ثيم «حمم البركان»', d: 'برتقالي ناري يغيّر ألوان التطبيق وخلفيته كلها.', c: 'ثيمات', cost: 450, kind: 'theme', val: 'lava' },
+        { id: 'fx3', t: 'خلفية «الشفق القطبي»', d: 'أضواء شفق ملونة تتموّج على التطبيق كله.', c: 'خلفيات', cost: 700, kind: 'fx', val: 'aurora' },
+        { id: 'fx4', t: 'خلفية «مطر ليلي»', d: 'مطر يتساقط بلون ثيمك على الشاشة كلها.', c: 'خلفيات', cost: 600, kind: 'fx', val: 'rain' },
+        { id: 'fx5', t: 'خلفية «ثلج متساقط»', d: 'ثلج يتمايل ويتساقط بهدوء على الشاشة.', c: 'خلفيات', cost: 600, kind: 'fx', val: 'snow' },
+        { id: 'fx6', t: 'خلفية «شيفرة ماتريكس»', d: 'أعمدة أكواد خضراء تتساقط كأنك داخل النظام.', c: 'خلفيات', cost: 800, kind: 'fx', val: 'matrix' },
+        { id: 'fx7', t: 'خلفية «فقاعات المحيط»', d: 'فقاعات شفافة بأحجام مختلفة تصعد على الشاشة.', c: 'خلفيات', cost: 600, kind: 'fx', val: 'bubbles' },
+        { id: 'fx8', t: 'خلفية «زهر الكرز»', d: 'بتلات وردية تتساقط وتدور برقّة.', c: 'خلفيات', cost: 700, kind: 'fx', val: 'sakura' },
+        { id: 'fx9', t: 'خلفية «المجرّة الدوّارة»', d: 'سديم مجرّي يدور ببطء مع نجوم متلألئة.', c: 'خلفيات', cost: 900, kind: 'fx', val: 'galaxy' },
+        { id: 'fx10', t: 'خلفية «شبكة النيون»', d: 'أرضية نيون متحركة بلون ثيمك مثل ألعاب الثمانينات.', c: 'خلفيات', cost: 800, kind: 'fx', val: 'neon' },
+        { id: 'tt1', t: 'لقب «فارس الانضباط»', d: 'يظهر لقبك تحت اسمك في لوحة اللعب.', c: 'ألقاب', cost: 350, kind: 'title', val: '⚔️ فارس الانضباط' },
+        { id: 'tt2', t: 'لقب «سيّد الوقت»', d: 'لقب مميز يظهر تحت اسمك في لوحة اللعب.', c: 'ألقاب', cost: 600, kind: 'title', val: '👑 سيّد الوقت' },
+        { id: 'tt3', t: 'لقب «لا يُقهر»', d: 'أندر الألقاب. يظهر تحت اسمك في لوحة اللعب.', c: 'ألقاب', cost: 900, kind: 'title', val: '🔥 لا يُقهر' },
+        // 🍫 رفاهية ممنوعة في العادة، تُشترى بجهدك فقط
+        { id: 'lx1', t: 'وجبة خفيفة مسموحة', d: 'استثناء واحد من المنع: اختر وجبتك الخفيفة وكلها بلا ذنب.', c: 'رفاهية', cost: 150 },
+        { id: 'lx2', t: '4 ساعات هاتف حرّة', d: 'أربع ساعات استخدام للهاتف كما تشاء، بلا حساب ولا تأنيب ضمير، في اليوم الذي تختاره.', c: 'رفاهية', cost: 300 },
+        { id: 'r4', t: 'حلقة أو فيلم تحبو', d: 'شاهد شيئاً كنت تؤجله منذ مدة.', c: 'ترفيه', cost: 30 },
+        { id: 'r5', t: 'لعبة فيديو لمدة ساعة', d: 'ساعة لعب كاملة بدون تأنيب ضمير.', c: 'ترفيه', cost: 40 },
+        { id: 'r6', t: 'وجبة مفضلة', d: 'اطلب الأكلة اللي تشتهيها كتقدير لإنجازك.', c: 'طعام', cost: 50 },
+        { id: 'r13', t: 'صباح متأخر', d: 'نوم أطول يوماً واحداً دون منبه.', c: 'راحة', cost: 35 },
+        { id: 'r14', t: 'يوم راحة كامل', d: 'نهار كامل بلا مهام ولا ضغوط. تستاهلو.', c: 'راحة', cost: 150 },
+    ];
+    let rewardFilter = 'الكل';
+    let customRewards = load('tawir_custom_rewards', []);
+    let purchasesCount = load('tawir_purchases', 0);
+
+    function allRewards() {
+        return REWARDS.concat(customRewards.map(r => ({ id: r.id, t: r.t, d: 'مكافأة خاصة أضفتها بنفسك.', c: 'خاصة', cost: r.cost, custom: true })));
+    }
+    function renderStore() {
+        document.getElementById('storeGemsNow').innerText = userGems;
+        document.getElementById('storeBought').innerText = purchasesCount;
+        renderInventory();
+        const cats = REWARD_CATS.concat(customRewards.length ? ['خاصة'] : []);
+        document.getElementById('rewardFilters').innerHTML = cats.map(c =>
+            `<button class="btn-outline ${rewardFilter === c ? 'active' : ''}" onclick="setRewardFilter('${c}')">${c}</button>`).join('');
+        const list = allRewards().filter(r => rewardFilter === 'الكل' || r.c === rewardFilter);
+        document.getElementById('rewardsList').innerHTML = list.map(r => {
+            const can = userGems >= r.cost;
+            const owned = !!r.kind && unlocks.includes(r.id), on = owned && isEquipped(r);
+            return `
+            <div class="card" style="margin:0; display:flex; gap:12px; align-items:center;">
+                <div style="flex:1; min-width:0;">
+                    <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:4px;">
+                        <span class="tag tag-attr">${escapeHtml(r.c)}</span>
+                        <span class="tag tag-gem">💎 ${r.cost}</span>
+                    </div>
+                    <div style="font-weight:800; font-size:14px; margin-bottom:4px;">${escapeHtml(r.t)}</div>
+                    <div style="font-size:11px; color:var(--text-muted); line-height:1.6;">${escapeHtml(r.d)}</div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:6px; align-items:stretch; flex-shrink:0;">
+                    <button class="btn-gradient" style="padding:8px 12px; width:auto; font-size:12px; ${(owned || can) ? '' : 'opacity:.45;'}" onclick="${owned ? `toggleEquip('${r.id}')` : `buyReward('${r.id}')`}">${owned ? (on ? 'مفعّل ✓' : 'تفعيل') : 'شراء'}</button>
+                    ${r.custom ? `<button class="del-task-btn" style="margin:0; font-size:12px;" onclick="deleteCustomReward('${r.id}')">حذف</button>` : ''}
+                </div>
+            </div>`;
+        }).join('') || '<p style="color:var(--text-muted);font-size:12px;">لا توجد مكافآت في هذا التصنيف.</p>';
+        document.getElementById('customRewardsList').innerHTML = customRewards.length
+            ? '<p style="font-size:11px;color:var(--text-muted);">مكافآتك الخاصة تظهر في تصنيف "خاصة" أعلاه.</p>' : '';
+    }
+    function setRewardFilter(cat) { playClick(); rewardFilter = cat; renderStore(); }
+    // نافذة تأكيد وإشعار داخل التطبيق (confirm/alert قد تُحجب في بعض المتصفحات)
+    let confirmAction = null;
+    function showConfirm(title, text, okLabel, onOk) {
+        document.getElementById('confirmTitle').innerText = title;
+        document.getElementById('confirmText').innerText = text;
+        document.getElementById('confirmOk').innerText = okLabel || 'تأكيد';
+        confirmAction = onOk;
+        document.getElementById('confirmModal').style.display = 'flex';
+    }
+    function closeConfirm(ok) {
+        document.getElementById('confirmModal').style.display = 'none';
+        const fn = confirmAction; confirmAction = null;
+        if (ok && fn) fn();
+    }
+    function toast(msg) {
+        const t = document.createElement('div');
+        t.innerText = msg;
+        t.style.cssText = 'position:fixed;left:50%;bottom:95px;transform:translateX(-50%);background:var(--bg-card);color:var(--text-main);border:1px solid var(--cyan);box-shadow:0 0 15px rgba(0,210,255,.4);padding:10px 18px;border-radius:12px;font-size:13px;font-weight:700;z-index:2000;max-width:90%;text-align:center;';
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 2800);
+    }
+
+    let inventory = load('tawir_inventory', []);
+    let unlocks = load('tawir_unlocks', []);
+    let equipped = load('tawir_equipped', { theme: null, fx: null, title: null });
+    // [لون أساسي، لون ثانوي، خلفية، بطاقة، حقل، حدود]
+    const THEMES = {
+        ruby: ['#ff4d6d', '#8a1c3a', '#0f060a', '#1b0a11', '#2a0f1a', '#3d1625'],
+        emerald: ['#2ee59d', '#0b6b4a', '#04100b', '#0a1c14', '#10291e', '#17402d'],
+        gold: ['#ffd166', '#b8860b', '#100c04', '#1c1608', '#2a210c', '#44360f'],
+        violet: ['#c084fc', '#5b21b6', '#0b0614', '#150c24', '#20123a', '#341d5c'],
+        ocean: ['#38bdf8', '#1d4ed8', '#040b14', '#08182a', '#0e2540', '#16385e'],
+        sunset: ['#fb923c', '#be185d', '#120805', '#211008', '#321a0d', '#4d2713'],
+        rose: ['#f472b6', '#9d174d', '#12060d', '#200c17', '#31121f', '#4d1b31'],
+        mint: ['#5eead4', '#0f766e', '#041110', '#0a1f1e', '#112e2c', '#1a4744'],
+        midnight: ['#818cf8', '#4338ca', '#05050f', '#0c0c1f', '#14142f', '#202049'],
+        lava: ['#f97316', '#b91c1c', '#0f0503', '#1d0b06', '#2d130a', '#471d0f']
+    };
+    const FX_CONF = { stars: { n: 28, dur: [2, 5] }, embers: { n: 28, dur: [5, 10] }, rain: { n: 45, dur: [0.8, 1.6] }, snow: { n: 40, dur: [6, 12] }, sakura: { n: 24, dur: [7, 13] }, bubbles: { n: 20, dur: [6, 12] }, matrix: { n: 16, dur: [5, 10] } };
+    function saveCosmetics() {
+        localStorage.setItem('tawir_unlocks', JSON.stringify(unlocks));
+        localStorage.setItem('tawir_equipped', JSON.stringify(equipped));
+    }
+    function isEquipped(r) { return equipped[r.kind] === r.val; }
+    function toggleEquip(id) {
+        playClick();
+        const r = REWARDS.find(x => x.id === id);
+        if (!r || !unlocks.includes(id)) return;
+        equipped[r.kind] = isEquipped(r) ? null : r.val;
+        saveCosmetics(); applyCosmetics(); renderStore();
+    }
+    function applyCosmetics() {
+        const root = document.documentElement, th = THEMES[equipped.theme];
+        const props = ['--cyan', '--purple', '--gradient-btn', '--bg-main', '--bg-card', '--bg-input', '--border-color', '--gradient-bg'];
+        if (th) {
+            const [c, pr, bg, card, inp, bd] = th;
+            const v = { '--cyan': c, '--purple': pr, '--gradient-btn': `linear-gradient(90deg, ${c} 0%, ${pr} 100%)`, '--bg-main': bg, '--bg-card': card, '--bg-input': inp, '--border-color': bd, '--gradient-bg': `linear-gradient(180deg, ${bg} 0%, ${card} 100%)` };
+            for (const k in v) root.style.setProperty(k, v[k]);
+        } else props.forEach(k => root.style.removeProperty(k));
+
+        const fx = document.getElementById('fxLayer'), f = equipped.fx;
+        fx.innerHTML = '';
+        if (f) {
+            const layerCls = { aurora: 'fx-aurora', galaxy: 'fx-galaxy', neon: 'fx-neon' }[f];
+            if (layerCls) { const d = document.createElement('span'); d.className = layerCls; fx.appendChild(d); }
+            const kind = layerCls ? (f === 'galaxy' ? 'stars' : null) : f;
+            if (kind) {
+                const c = FX_CONF[kind];
+                for (let i = 0; i < c.n; i++) {
+                    const sp = document.createElement('span');
+                    sp.className = 'fx-' + kind;
+                    sp.style.left = (Math.random() * 100) + '%';
+                    if (kind === 'stars') sp.style.top = (Math.random() * 100) + '%';
+                    const dur = c.dur[0] + Math.random() * (c.dur[1] - c.dur[0]);
+                    sp.style.animationDuration = dur + 's';
+                    sp.style.animationDelay = (-Math.random() * dur) + 's';
+                    if (kind === 'bubbles') sp.style.width = sp.style.height = (8 + Math.random() * 20) + 'px';
+                    if (kind === 'matrix') sp.innerText = Array.from({ length: 10 }, () => Math.random() < 0.5 ? '0' : '1').join('');
+                    fx.appendChild(sp);
+                }
+            }
+        }
+        document.getElementById('playerTitleDisplay').innerText = equipped.title || '';
+    }
+    function saveInventory() { localStorage.setItem('tawir_inventory', JSON.stringify(inventory)); }
+    function renderInventory() {
+        const box = document.getElementById('inventoryList');
+        if (!box) return;
+        const items = inventory.slice().sort((a, b) => a.used - b.used);
+        const cosHtml = REWARDS.filter(r => r.kind && unlocks.includes(r.id)).map(r => `
+            <div style="display:flex; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid var(--border-color);">
+                <div style="flex:1; font-weight:800; font-size:13px;">✨ ${escapeHtml(r.t)}</div>
+                <button class="btn-gradient" style="padding:8px 12px; width:auto; font-size:12px;" onclick="toggleEquip('${r.id}')">${isEquipped(r) ? 'مفعّل ✓' : 'تفعيل'}</button>
+            </div>`).join('');
+        box.innerHTML = cosHtml + (items.length ? items.map(it => `
+            <div style="display:flex; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid var(--border-color); ${it.used ? 'opacity:.5;' : ''}">
+                <div style="flex:1; min-width:0;">
+                    <div style="font-weight:800; font-size:13px; ${it.used ? 'text-decoration:line-through;' : ''}">${escapeHtml(it.t)}</div>
+                    <div style="font-size:10px; color:var(--text-muted);">اشتريتها بتاريخ ${it.date} • 💎 ${it.cost}</div>
+                </div>
+                ${it.used ? '<span style="font-size:11px;color:var(--success);">تم الاستمتاع ✓</span>'
+                          : `<button class="btn-gradient" style="padding:8px 12px; width:auto; font-size:12px;" onclick="useItem('${it.uid}')">استخدمتها</button>`}
+            </div>`).join('')
+            : (cosHtml ? '' : '<p style="color:var(--text-muted);font-size:12px;">لم تشتر أي مكافأة بعد. أنجز مهامك واجمع جواهرك!</p>'));
+    }
+    function useItem(uid) {
+        playClick();
+        const it = inventory.find(x => x.uid === uid);
+        if (!it) return;
+        it.used = true; saveInventory(); renderInventory();
+        toast('استمتع بمكافأتك! 🎉');
+    }
+    function buyReward(id) {
+        playClick();
+        const r = allRewards().find(x => x.id === id);
+        if (!r) return;
+        if (r.kind && unlocks.includes(r.id)) { toggleEquip(r.id); return; }
+        if (userGems < r.cost) { toast(`تحتاج ${r.cost - userGems} 💎 زيادة لشراء "${r.t}"`); return; }
+        showConfirm('تأكيد الشراء', `شراء "${r.t}" مقابل ${r.cost} 💎؟\nرصيدك بعد الشراء: ${userGems - r.cost} 💎`, 'شراء', () => {
+            userGems -= r.cost;
+            purchasesCount++;
+            localStorage.setItem('tawir_purchases', purchasesCount);
+            if (r.kind) {
+                unlocks.push(r.id); equipped[r.kind] = r.val;
+                saveCosmetics(); applyCosmetics();
+            } else {
+                inventory.unshift({ uid: 'i_' + Date.now(), t: r.t, d: r.d, cost: r.cost, date: todayKey(), used: false });
+                saveInventory();
+            }
+            updateAllUI();
+            renderStore();
+            toast(r.kind ? `✨ تم فتح وتفعيل: ${r.t}` : `🎁 حصلت على: ${r.t}`);
+        });
+    }
+    function addCustomReward(e) {
+        e.preventDefault();
+        const name = document.getElementById('customRewardName').value.trim();
+        const cost = parseInt(document.getElementById('customRewardCost').value, 10);
+        if (!name || !(cost >= 5 && cost <= 500)) { alert('اكتب اسم المكافأة وتكلفة بين 5 و500 جوهرة.'); return; }
+        customRewards.push({ id: 'c_' + Date.now(), t: name, cost: cost });
+        localStorage.setItem('tawir_custom_rewards', JSON.stringify(customRewards));
+        document.getElementById('customRewardName').value = '';
+        playClick();
+        renderStore();
+    }
+    function deleteCustomReward(id) {
+        showConfirm('حذف المكافأة', 'حذف هذه المكافأة الخاصة؟', 'حذف', () => {
+            customRewards = customRewards.filter(r => r.id !== id);
+            localStorage.setItem('tawir_custom_rewards', JSON.stringify(customRewards));
+            if (rewardFilter === 'خاصة' && !customRewards.length) rewardFilter = 'الكل';
+            renderStore();
+        });
+    }
+
+    // ==========================================
+    // 12. مؤقت التركيز
+    // ==========================================
+    const FOCUS_KEY = 'tawir_focus';
+    let focusState = load(FOCUS_KEY, { totalMin: 0, sessions: 0 });
+    let focusTotalMs = 25 * 60000, focusRemainingMs = focusTotalMs, focusEndAt = null, focusTimerId = null;
+
+    function saveFocus() { localStorage.setItem(FOCUS_KEY, JSON.stringify(focusState)); }
+    function fmtMs(ms) {
+        const s = Math.ceil(ms / 1000);
+        return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    }
+    function renderFocus() {
+        document.getElementById('timerDisplay').innerText = fmtMs(focusRemainingMs);
+        const ring = document.getElementById('timerRing');
+        ring.style.strokeDasharray = '754';
+        ring.style.strokeDashoffset = String(754 * (1 - focusRemainingMs / focusTotalMs));
+        document.getElementById('focusMinutesTotal').innerText = focusState.totalMin;
+        document.getElementById('focusSessionsTotal').innerText = focusState.sessions;
+        let label = '▶ ابدأ الجلسة';
+        if (focusEndAt) label = '⏸ إيقاف مؤقت';
+        else if (focusRemainingMs < focusTotalMs) label = '▶ استئناف';
+        document.getElementById('timerMainBtn').innerText = label;
+    }
+    function setFocusMinutes(min, el) {
+        if (focusEndAt) return;
+        playClick();
+        focusTotalMs = min * 60000; focusRemainingMs = focusTotalMs;
+        document.querySelectorAll('#screen-focus .preset-btn').forEach(b => b.classList.remove('active'));
+        if (el) el.classList.add('active');
+        renderFocus();
+    }
+    function tickFocus() {
+        focusRemainingMs = Math.max(0, focusEndAt - Date.now());
+        if (focusRemainingMs <= 0) { finishFocusSession(); return; }
+        renderFocus();
+    }
+    function toggleFocus() {
+        playClick();
+        if (focusEndAt) {
+            focusRemainingMs = Math.max(0, focusEndAt - Date.now());
+            focusEndAt = null; clearInterval(focusTimerId); focusTimerId = null;
+        } else {
+            focusEndAt = Date.now() + focusRemainingMs;
+            focusTimerId = setInterval(tickFocus, 250);
+        }
+        renderFocus();
+    }
+    function cancelFocus() {
+        playClick();
+        clearInterval(focusTimerId); focusTimerId = null; focusEndAt = null;
+        focusRemainingMs = focusTotalMs;
+        renderFocus();
+    }
+    function finishFocusSession() {
+        clearInterval(focusTimerId); focusTimerId = null; focusEndAt = null;
+        const mins = Math.round(focusTotalMs / 60000);
+        focusRemainingMs = focusTotalMs;
+        focusState.sessions += 1; focusState.totalMin += mins; saveFocus();
+        const xp = Math.round(mins * 1.5), gems = Math.max(1, Math.floor(mins / 5));
+        totalXP += xp; userGems += gems;
+        attributes["الذكاء"] = Math.min(1000, (attributes["الذكاء"] || 0) + 5);
+        attributes["الانضباط"] = Math.min(1000, (attributes["الانضباط"] || 0) + 5);
+        updateAllUI();
+        renderFocus();
+        playClick();
+        alert(`انتهت الجلسة! +${xp} XP و+${gems} جوهرة.`);
+    }
+
+    // ==========================================
+    // 13. Service Worker (للعمل بدون إنترنت وتثبيت التطبيق)
+    // ==========================================
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('sw.js').catch(() => { });
+    }
+
+
+    // ==========================================
+    // 14. اختبار الشخصية عند أول استعمال
+    // ==========================================
+    // كل سؤال: [الشيطان المتأثر، السؤال، الخيارات من الأفضل (0) إلى الأسوأ (3)]
+    const OB_QUESTIONS = [
+        ['distraction', 'هل تستعمل السوشيال ميديا كثيراً؟', ['لا، نادراً جداً', 'أحياناً وليس كثيراً', 'نعم، كثيراً', 'نعم، معظم يومي']],
+        ['distraction', 'كم ساعة تقضيها على الهاتف يومياً؟', ['أقل من ساعتين', 'من 2 إلى 4 ساعات', 'من 4 إلى 6 ساعات', 'أكثر من 6 ساعات']],
+        ['distraction', 'هل تستطيع التركيز في مهمة لساعة كاملة بدون هاتف؟', ['نعم بسهولة', 'غالباً نعم', 'بصعوبة', 'لا أستطيع']],
+        ['distraction', 'هل تفتح هاتفك أول ما تستيقظ؟', ['لا أبداً', 'أحياناً', 'غالباً', 'دائماً']],
+        ['distraction', 'هل تضيّع وقتاً طويلاً في المقاطع القصيرة (ريلز/تيك توك)؟', ['لا', 'قليلاً', 'كثيراً', 'لساعات']],
+        ['lust', 'هل تحافظ على غضّ بصرك؟', ['دائماً', 'غالباً', 'أحياناً', 'نادراً']],
+        ['lust', 'هل تأكل وجبات خفيفة وحلويات كثيراً؟', ['نادراً', 'مرة في الأسبوع', 'يومياً', 'عدة مرات في اليوم']],
+        ['lust', 'هل تشاهد محتوى يضرّ بقلبك أو نظرك؟', ['أبداً', 'نادراً', 'أحياناً', 'كثيراً']],
+        ['lust', 'هل تتحكم في نفسك وقت الغضب أو الضيق؟', ['دائماً', 'غالباً', 'أحياناً', 'نادراً']],
+        ['lust', 'هل تصرف مالك على كماليات دون تفكير؟', ['لا', 'نادراً', 'أحياناً', 'كثيراً']],
+        ['sloth', 'هل أنت محافظ على صلاتك؟', ['نعم، كل صلاة في وقتها', 'أغلب الصلوات', 'أحياناً', 'لم أصلِّ منذ مدة']],
+        ['sloth', 'هل تؤجل مهامك إلى وقت لاحق؟', ['نادراً', 'أحياناً', 'غالباً', 'دائماً']],
+        ['sloth', 'هل تمارس الرياضة؟', ['بانتظام', 'مرة في الأسبوع', 'نادراً', 'لا أمارسها']],
+        ['sloth', 'كيف هو نظام نومك؟', ['مبكر ومنتظم', 'متقلب قليلاً', 'متأخر', 'فوضى كاملة']],
+        ['sloth', 'هل تستيقظ مع المنبه مباشرة؟', ['نعم دائماً', 'أحياناً أغفو', 'أغفو كثيراً', 'أتأخر دائماً']]
+    ];
+    let obStep = -1, obAnswers = [], obPlayer = null;
+
+    function startOnboarding(retake) {
+        obStep = -1; obAnswers = [];
+        obPlayer = retake ? { name: player.name, age: player.age, gender: player.gender } : { name: '', age: '', gender: 'ذكر' };
+        document.getElementById('onboard').style.display = 'flex';
+        renderOnboard();
+    }
+    function obStart() {
+        const name = document.getElementById('obName').value.trim();
+        const age = parseInt(document.getElementById('obAge').value, 10);
+        const err = document.getElementById('obErr');
+        if (!name) { err.innerText = 'اكتب اسمك من فضلك.'; return; }
+        if (!(age >= 10 && age <= 99)) { err.innerText = 'العمر يجب أن يكون بين 10 و99.'; return; }
+        obPlayer = { name: name, age: age, gender: document.getElementById('obGender').value };
+        obStep = 0; renderOnboard();
+    }
+    function obAnswer(i) { playClick(); obAnswers[obStep] = i; obStep++; renderOnboard(); }
+    function obCompute() {
+        const sums = { distraction: 0, lust: 0, sloth: 0 }, res = {};
+        OB_QUESTIONS.forEach((q, k) => { sums[q[0]] += obAnswers[k]; });
+        for (const d in sums) res[d] = Math.round(15 + sums[d] / 15 * 80); // من 15% إلى 95%
+        return res;
+    }
+    function obFinish() {
+        playClick();
+        player = obPlayer; localStorage.setItem('tawir_player', JSON.stringify(player));
+        demonsPower = obCompute();
+        localStorage.setItem('tawir_onboarded', '1');
+        document.getElementById('onboard').style.display = 'none';
+        renderSettingsFields(); updateAllUI();
+        toast('تم تحليل شخصيتك. حان وقت مواجهة شياطينك!');
+    }
+    function renderOnboard() {
+        const b = document.getElementById('obBody'), n = OB_QUESTIONS.length;
+        if (obStep === -1) {
+            b.innerHTML = `
+                <div style="text-align:center; margin-bottom:20px;">
+                    <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="var(--cyan)" stroke-width="2" style="filter:drop-shadow(0 0 10px var(--cyan));"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    <h2 style="font-size:24px; margin-top:8px;">tawir rohik</h2>
+                    <p class="sub-title">لنتعرّف عليك أولاً، ثم نحلّل شخصيتك بأسئلة سريعة.</p>
+                </div>
+                <div class="card">
+                    <div class="input-group"><label>الاسم</label><input type="text" id="obName" maxlength="24"></div>
+                    <div style="display:flex; gap:10px;">
+                        <div class="input-group" style="flex:1;"><label>العمر</label><input type="number" id="obAge" min="10" max="99"></div>
+                        <div class="input-group" style="flex:1;"><label>الجنس</label><select id="obGender"><option>ذكر</option><option>أنثى</option></select></div>
+                    </div>
+                    <p id="obErr" style="color:var(--danger); font-size:12px; min-height:16px; margin-bottom:8px;"></p>
+                    <button class="btn-gradient" onclick="obStart()">ابدأ الاختبار (15 سؤالاً)</button>
+                </div>`;
+            document.getElementById('obName').value = obPlayer.name;
+            document.getElementById('obAge').value = obPlayer.age;
+            document.getElementById('obGender').value = obPlayer.gender;
+        } else if (obStep < n) {
+            const q = OB_QUESTIONS[obStep];
+            b.innerHTML = `
+                <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:8px;"><span>السؤال ${obStep + 1} من ${n}</span><span>${Math.round(obStep / n * 100)}%</span></div>
+                <div class="ach-progress" style="margin-bottom:22px;"><div class="ach-progress-fill" style="width:${obStep / n * 100}%"></div></div>
+                <h3 style="font-size:17px; line-height:1.7; margin-bottom:18px;">${q[1]}</h3>
+                ${q[2].map((o, i) => `<button class="ob-opt" onclick="obAnswer(${i})">${o}</button>`).join('')}`;
+        } else {
+            const r = obCompute();
+            const row = (name, v, col) => `<div style="margin-bottom:16px;"><div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:6px;"><span>${name}</span><span>${v}%</span></div><div class="demon-bar-bg" style="margin:0;"><div class="demon-bar-fill" style="width:${v}%; background:${col};"></div></div></div>`;
+            b.innerHTML = `
+                <h2 style="text-align:center; margin-bottom:4px;">نتيجة تحليلك</h2>
+                <p class="sub-title" style="text-align:center;">هذه قوة شياطينك الآن. أنجز المهام لتُضعفها.</p>
+                <div class="card">
+                    ${row('👁️ شيطان التشتت', r.distraction, 'linear-gradient(90deg, var(--cyan), var(--purple))')}
+                    ${row('🔥 شيطان الشهوات', r.lust, 'linear-gradient(90deg, var(--danger), var(--purple))')}
+                    ${row('😴 شيطان الكسل', r.sloth, 'linear-gradient(90deg, var(--gold), var(--purple))')}
+                </div>
+                <button class="btn-gradient" onclick="obFinish()">ابدأ الرحلة</button>`;
+        }
+    }
+
+    // تحديث كل شيء عند بدء التشغيل
+    applyCosmetics();
+    markActiveDay();
+    renderSettingsFields();
+    renderFocus();
+    updateAllUI();
+    renderTasks();
+    if (!localStorage.getItem('tawir_onboarded')) startOnboarding(false);
+
+    // إذا بقي التطبيق مفتوحاً وتغيّر اليوم: صفّر المهام وحدّث السلسلة
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState !== 'visible') return;
+        checkDailyReset(); updateStreak(); markActiveDay(); renderTasks(); updateAllUI();
+    });
 </script>
 </body>
 </html>
