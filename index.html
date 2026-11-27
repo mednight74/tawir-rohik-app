@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mednight Universe</title>
+<meta name="description" content="Mednight Universe: حمّل تطبيق tawir rohik على هاتفك.">
+<meta name="theme-color" content="#04030c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #04030c;
+    --text: #f3f1ff;
+    --muted: #a59fc9;
+    --violet: #8b5cf6;
+    --magenta: #d946ef;
+    --cyan: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cairo', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+  .vignette {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(4,3,12,.75) 100%);
+  }
+
+  main {
+    position: relative; z-index: 2;
+    min-height: 100dvh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 32px 16px 40px;
+    gap: 14px;
+  }
+
+  .eyebrow {
+    font-size: 13px; letter-spacing: .35em; color: var(--cyan);
+    text-transform: uppercase; opacity: .9;
+  }
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: clamp(38px, 11vw, 92px);
+    line-height: 1.05;
+    letter-spacing: .06em;
+    background: linear-gradient(180deg, #ffffff 10%, #cdbbff 55%, #8b5cf6 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    filter: drop-shadow(0 0 22px rgba(139, 92, 246, .55));
+    direction: ltr;
+  }
+  .tagline {
+    font-size: clamp(15px, 3.8vw, 19px);
+    color: var(--muted);
+    max-width: 440px;
+    line-height: 1.8;
+    margin-bottom: 10px;
+  }
+
+  .download {
+    position: relative;
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 16px 36px;
+    border-radius: 999px;
+    font-family: inherit; font-weight: 700; font-size: 19px;
+    color: #fff; text-decoration: none;
+    background: linear-gradient(135deg, #050d24 0%, #0b2a6b 55%, #1668ff 100%);
+    border: 1px solid rgba(170, 215, 255, .75);
+    text-shadow: 0 0 10px rgba(150, 210, 255, .8);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset, 0 0 22px rgba(40, 140, 255, .75), 0 0 60px rgba(30, 110, 255, .45);
+    transition: transform .2s ease, box-shadow .2s ease;
+    animation: pulse 3s ease-in-out infinite;
+  }
+  .download:hover, .download:focus-visible { transform: translateY(-2px) scale(1.03); outline: none; border-color: #fff; }
+  .download:active { transform: scale(.98); }
+  .download svg { width: 24px; height: 24px; flex: none; filter: drop-shadow(0 0 6px rgba(170,220,255,.9)); }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset, 0 0 18px rgba(40,140,255,.6), 0 0 48px rgba(30,110,255,.35); }
+    50%      { box-shadow: 0 0 0 1px rgba(255,255,255,.2) inset, 0 0 32px rgba(70,170,255,.95), 0 0 90px rgba(30,110,255,.6); }
+  }
+  .meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  .steps {
+    margin-top: 26px;
+    width: 100%; max-width: 440px;
+    background: rgba(16, 12, 40, .55);
+    border: 1px solid rgba(165, 159, 201, .18);
+    border-radius: 18px;
+    padding: 16px 20px;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    text-align: right;
+  }
+  .steps h2 { font-size: 15px; font-weight: 700; color: #d9d2ff; margin-bottom: 8px; }
+  .steps ol { padding-right: 20px; color: var(--muted); font-size: 14px; line-height: 2; }
+  .steps b { color: var(--text); font-weight: 600; }
+
+  .web {
+    margin-top: 6px; font-size: 14px; color: var(--cyan);
+    text-decoration: none; border-bottom: 1px dashed rgba(56,189,248,.5);
+  }
+  .web:hover { color: #fff; }
+
+  @media (prefers-reduced-motion: reduce) { .download { animation: none; } }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="vignette"></div>
+
+<main>
+  <div class="eyebrow">Mobile Apps</div>
+  <h1>Mednight<br>Universe</h1>
+  <p class="tagline">تطبيق <b>tawir rohik</b>: مهامك ورتبك وتركيزك في لعبة واحدة. نزّله على هاتفك وابدأ.</p>
+
+  <!-- ضع ملف التطبيق في نفس المجلد باسم: tawir-rohik.apk -->
+  <a class="download" id="dl" href="tawir-rohik.apk" download="tawir-rohik.apk">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+    تنزيل التطبيق
+  </a>
+  <div class="meta">لهواتف أندرويد · ملف APK</div>
+
+  <section class="steps">
+    <h2>كيفاش تثبّتو؟</h2>
+    <ol>
+      <li>اضغط على <b>تنزيل التطبيق</b>.</li>
+      <li>افتح الملف من إشعار التحميل أو من مجلد <b>التنزيلات</b>.</li>
+      <li>إذا ظهرت رسالة أمان، اضغط <b>الإعدادات</b> وفعّل <b>السماح من هذا المصدر</b>.</li>
+      <li>اضغط <b>تثبيت</b>. تلقى الأيقونة في هاتفك.</li>
+    </ol>
+  </section>
+
+  <a class="web" href="https://harmonious-cuchufli-b8906f.netlify.app" rel="noopener">أو افتح النسخة على المتصفح</a>
+</main>
+
+<script>
+(function () {
+  var canvas = document.getElementById('sky');
+  var ctx = canvas.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W, H, dpr, stars = [], arms = [], shooting = null;
+  var ARMS = 3;
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    build();
+  }
+
+  function build() {
+    var count = Math.round((W * H) / 2600);
+    stars = [];
+    for (var i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: Math.random() < .93 ? rand(.3, 1) : rand(1.1, 1.8),
+        a: rand(.3, 1), s: rand(.4, 2.2), p: Math.random() * 6.28,
+        hue: Math.random() < .2 ? 210 : (Math.random() < .3 ? 290 : 50)
+      });
+    }
+    var R = Math.max(W, H) * (W < 600 ? .78 : .5);
+    var n = W < 600 ? 5000 : 9000;
+    arms = [];
+    for (var j = 0; j < n; j++) {
+      var t = Math.pow(Math.random(), .75);
+      var r = t * R;
+      var arm = j % ARMS;
+      var spread = (1 - t * .6) * .42;
+      var ang = arm * (6.2832 / ARMS) + t * 5.2 + (Math.random() - .5) * spread * 2.2;
+      var jitter = (Math.random() - .5) * R * .05 * (1 - t * .4);
+      arms.push({ r: r + jitter, a: ang, t: t, s: rand(.8, 2.2), al: rand(.5, 1) });
+    }
+  }
+
+  function color(t, a) {
+    var h, s, l;
+    if (t < .18) { h = 40; s = 90; l = 78; }
+    else if (t < .45) { h = 285 - (t - .18) * 120; s = 85; l = 66; }
+    else { h = 255 - (t - .45) * 90; s = 90; l = 60; }
+    return 'hsla(' + h + ',' + s + '%,' + l + '%,' + a + ')';
+  }
+
+  function drawGalaxy(time) {
+    var cx = W * .5, cy = H * .46;
+    var rot = reduce ? 0 : time * .00004;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-.35);
+    ctx.scale(1, .5);
+
+    var R = Math.max(W, H) * (W < 600 ? .78 : .5);
+    var g = ctx.createRadialGradient(0, 0, 0, 0, 0, R * .9);
+    g.addColorStop(0, 'rgba(255,225,170,.45)');
+    g.addColorStop(.12, 'rgba(217,120,255,.22)');
+    g.addColorStop(.45, 'rgba(90,60,200,.12)');
+    g.addColorStop(1, 'rgba(4,3,12,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(0, 0, R, 0, 6.2832); ctx.fill();
+
+    ctx.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < arms.length; i++) {
+      var p = arms[i];
+      var a = p.a + rot * (1.6 - p.t);
+      var x = Math.cos(a) * p.r, y = Math.sin(a) * p.r;
+      ctx.fillStyle = color(p.t, p.al * (1 - p.t * .35));
+      ctx.fillRect(x, y, p.s, p.s);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.restore();
+  }
+
+  function frame(time) {
+    ctx.fillStyle = '#04030c';
+    ctx.fillRect(0, 0, W, H);
+
+    // nebula glows
+    var n1 = ctx.createRadialGradient(W * .12, H * .85, 0, W * .12, H * .85, W * .6);
+    n1.addColorStop(0, 'rgba(56,130,248,.16)'); n1.addColorStop(1, 'rgba(4,3,12,0)');
+    ctx.fillStyle = n1; ctx.fillRect(0, 0, W, H);
+    var n2 = ctx.createRadialGradient(W * .9, H * .12, 0, W * .9, H * .12, W * .55);
+    n2.addColorStop(0, 'rgba(217,70,239,.14)'); n2.addColorStop(1, 'rgba(4,3,12,0)');
+    ctx.fillStyle = n2; ctx.fillRect(0, 0, W, H);
+
+    drawGalaxy(time);
+
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      var tw = reduce ? 1 : .55 + .45 * Math.sin(time * .001 * s.s + s.p);
+      ctx.fillStyle = 'hsla(' + s.hue + ',80%,88%,' + (s.a * tw) + ')';
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.2832); ctx.fill();
+    }
+
+    if (!reduce) {
+      if (!shooting && Math.random() < .004) {
+        shooting = { x: rand(W * .3, W), y: rand(0, H * .35), vx: -rand(7, 11), vy: rand(3, 5), life: 1 };
+      }
+      if (shooting) {
+        var sh = shooting;
+        var grad = ctx.createLinearGradient(sh.x, sh.y, sh.x - sh.vx * 7, sh.y - sh.vy * 7);
+        grad.addColorStop(0, 'rgba(255,255,255,' + sh.life + ')');
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.strokeStyle = grad; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(sh.x, sh.y); ctx.lineTo(sh.x - sh.vx * 7, sh.y - sh.vy * 7); ctx.stroke();
+        sh.x += sh.vx; sh.y += sh.vy; sh.life -= .018;
+        if (sh.life <= 0) shooting = null;
+      }
+      requestAnimationFrame(frame);
+    }
+  }
+
+  window.addEventListener('resize', function () { resize(); if (reduce) frame(0); });
+  resize();
+  if (reduce) frame(0); else requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
